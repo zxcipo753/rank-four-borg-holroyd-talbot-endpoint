@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "resource_type": {
+      "id": "publication-preprint"
+    },
+    "title": "The rank-four endpoint of the Borg and Holroyd–Talbot conjectures",
+    "publication_date": "2026-12-11",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0009-2486-2485"
+            }
+          ]
+        },
+        "affiliations": []
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Peiwei",
+          "family_name": "Wu",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0008-3096-1669"
+            }
+          ]
+        },
+        "affiliations": []
+      }
+    ],
+    "publisher": "Zenodo",
+    "version": "1.0.0",
+    "description": "<p>In every finite hereditary family of minimum facet size at least eight, the largest intersecting family of four-element faces has the size of a largest fourth-level star. This proves the rank-four cases of the Borg and Holroyd–Talbot conjectures at the sharp threshold 2r = 8. For minimum facet size at least nine, every uniform extremizer is a full maximum star. At eight, every maximizer is a full maximum-weight star if the admitted ranks include four and at least one positive lower rank, with arbitrary positive weights on the admitted ranks. On the eight-point simplex the uniform extremizers choose one member of each of 35 complementary pairs.</p><p>A host-free bound at a three-cover gives at most 59 members outside the triple star and at most 63 members when no triple has five extensions. This yields a self-contained proof of the previously reported bound m(4) ≤ 64 for covering number four. Saturation and cofacial pair absorption reduce the remaining spanned heavy-triple kernels on arbitrary finite ground sets to fourteen isomorphism classes.</p>",
+    "rights": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ],
+    "subjects": [
+      {
+        "subject": "Hereditary families"
+      },
+      {
+        "subject": "Intersecting set systems"
+      },
+      {
+        "subject": "Erdős–Ko–Rado theorems"
+      },
+      {
+        "subject": "Borg conjecture"
+      },
+      {
+        "subject": "Holroyd–Talbot conjecture"
+      },
+      {
+        "subject": "Covering number"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/zxcipo753/rank-four-borg-holroyd-talbot-endpoint/releases/tag/v1.0.0",
+        "scheme": "url",
+        "relation_type": {
+          "id": "issupplementto"
+        }
+      }
+    ]
+  },
+  "files": {
+    "enabled": true,
+    "default_preview": "rank_four_borg_holroyd_talbot_endpoint.pdf"
+  }
+}

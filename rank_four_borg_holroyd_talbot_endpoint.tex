@@ -1,0 +1,613 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,enumitem}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={The rank-four endpoint of the Borg and Holroyd--Talbot conjectures},pdfauthor={Qian Peng and Peiwei Wu}}
+\setlist{nosep,leftmargin=*}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\I}{\mathcal I}
+\newcommand{\K}{\mathcal K}
+\newcommand{\E}{\mathbb E}
+\newcommand{\paperlink}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-16pt}The rank-four endpoint of the Borg\\and Holroyd--Talbot conjectures}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 11, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a finite hereditary family whose facets all have size at least eight, an intersecting family of four-element faces has size at most that of the largest star. This proves the rank-four cases of the conjectures of Borg and of Holroyd and Talbot at the sharp threshold. Above eight, every extremizer is a full star. With arbitrary positive rank weights, every extremizer is a full star already at eight if the admitted levels include four and at least one of the ranks one, two and three. The proof bounds the rows of a four-uniform family of covering number three and gives an independent derivation of the previously reported bound \(m(4)\le64\). For families with large triple degrees, saturation reduces the remaining spanned configurations to fourteen isomorphism classes on unrestricted ground sets.
+\end{abstract}
+
+\section{Introduction}
+A family \(\D\) of finite sets is \emph{hereditary} if it contains every subset of each of its members. Write \(\D^{(\ell)}\) for its \(\ell\)-element members, \(\D_x^{(\ell)}\) for those containing \(x\), and \(\mu(\D)\) for the minimum cardinality of a facet, that is, an inclusion-maximal member. All hosts in this paper are finite and have at least one facet. Their vertices are the elements of their union. An intersecting family consists of sets any two of which meet. A \emph{star} on specified levels consists of all their faces containing a given vertex.
+
+On the simplex \(2^{[n]}\), the Erd\H{o}s--Ko--Rado theorem bounds the size of an intersecting \(r\)-uniform family by the size of a star once \(n\ge2r\)~\cite{ekr}. Borg asked for the same conclusion on the levels of a hereditary family when every facet has at least \(2r\) vertices, with strictness for noncentred families above \(2r\)~\cite[Conjectures 1.7 and 2.6]{borg}. For the independence complex of a graph the uniform question is the conjecture of Holroyd and Talbot~\cite[Conjecture 7]{ht}. The difficulty is that a vertex giving the largest star in one facet can have very few faces in another.
+
+Throughout, \(\Delta=\Delta_4=\max_x|\D_x^{(4)}|\).
+
+\begin{theorem}\label{th:main}
+Let \(\mu(\D)\ge8\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every intersecting \(\A\subseteq\D^{(4)}\) satisfies \(|\A|\le\Delta\). If \(\mu(\D)\ge9\), equality holds precisely for the full stars of size \(\Delta\).
+\item Let \(4\in J\subseteq\{1,2,3,4\}\), with \(J\cap\{1,2,3\}\ne\varnothing\), and let \(\lambda_\ell>0\) for every \(\ell\in J\). Give a selection \(\I\) weight \(\sum_{\ell\in J}\lambda_\ell|\I\cap\D^{(\ell)}|\). The maximum-weight intersecting subfamilies of \(\bigcup_{\ell\in J}\D^{(\ell)}\) are precisely the full stars of maximum weight.
+\end{enumerate}
+\end{theorem}
+\begin{corollary}\label{cor:graph}
+If every maximal independent set of a finite graph \(G\) has at least eight vertices, its intersecting families of independent four-sets have cardinality at most that of its largest fourth-level star. If every maximal independent set has at least nine vertices, equality characterizes the full maximum stars.
+\end{corollary}
+\begin{proof}
+The independent sets form a hereditary family whose facets are precisely the maximal independent sets of \(G\).
+\end{proof}
+
+Both endpoints can be seen on empty graphs. On seven vertices all \(35\) four-sets intersect, whereas a star has size \(20\). On eight vertices the disjointness graph on the fourth level consists of \(35\) complementary pairs. The \(2^{35}\) labelled extremizers choose exactly one member of each pair. For a fixed five-set \(S\), the choice \(|A\cap S|\ge3\) has size \(10\cdot3+5=35\) and covering number three. Each triple of \(S\) meets every selected face, while deletion of any two points leaves three points of \(S\) and room for a fourth point. This example also explains the positive-rank hypothesis in (ii). For \(J=\{0,4\}\) and unit weights, the empty set cannot meet any four-set. The same majority family still ties a largest star.
+
+The sharp third-level theorem is known~\cite{exterior}. In arbitrary rank the weighted theorem of Wu and Peng applies from \(\lceil449r/160\rceil\)~\cite[Theorem 1]{prior}. Their rank-four result gave strictness from nine and reduced the case at eight to possible violations of covering number three, with \(75\le\Delta_4<|\A|\le235\)~\cite[Theorem 2 and Appendices A--D]{prior}. Its covering-number-four argument used a reported estimate for \(m(4)\). We prove that estimate here and exclude the remaining families at eight.
+
+A \emph{cover} of a family meets each member, and \(\tau\) denotes the minimum size of a cover. Write \(d_{\A}(S)\) for the number of members containing \(S\), and say that a triple is \emph{heavy} if \(d_{\A}(S)\ge5\). A heavy triple meets every selected four-set, since a disjoint four-set can meet at most four distinct extensions. The first part of the proof counts the six rows cut out by a three-cover when the other triples have bounded degree. A separate hosting argument handles all families of size at most \(74\). To treat larger families, we use the fact that every cofacial triple covering a maximal selection is heavy. This makes it possible to classify the heavy triples even when the host and the selection have many more vertices than the triples themselves.
+
+We write \(N=|\A|\) for the size of a uniform selection. We use \(T+i,T-i\) for adjoining and deleting a label and write \(xy\) for \(\{x,y\}\) when the labels are clear. A pair or triple is \emph{cofacial} if it is a face of the host. A binomial coefficient with an inadmissible lower index is zero.
+
+\section{Densities in two hereditary hosts}\label{sec:cross}
+The link at \(w\) consists of the sets \(F-w\) for faces \(F\) through \(w\). The deletion consists of the faces avoiding \(w\). Either operation on a present vertex lowers minimum facet size by at most one.
+
+For a uniformly chosen \(a\)-face of a host of minimum facet size at least \(m\), let \(\theta\) denote the probability of incidence with \(w\). Counting exchanges that remove \(w\) gives
+\begin{equation}\label{eq:incidence}
+ \theta\le a/m.
+\end{equation}
+There are at least \(m-a\) forward exchanges per face through \(w\) and at most \(a\) reverse exchanges per face avoiding it. For \(0<a<m\) the bound is strict if the host contains an \((m+1)\)-face. Equality would require every reverse exchange and exactly \(m-a\) forward ones at every face through \(w\). Choose \(a-1\) labels \(S\) in the large face avoiding \(w\). Reverse exchange on an extension of \(S\) in that face gives \(S+w\), which has at least \(m-a+1\) forward exchanges. The same strictness holds if an \(m\)-face avoids \(w\), by the same count. An absent label has incidence zero.
+
+\begin{lemma}[Cross densities]\label{lem:cross}
+Let \(\mathcal R,\mathcal B\) be selections of \(a\)- and \(b\)-faces in two hereditary hosts of minimum facet size at least \(m\). Suppose every red selection meets every blue selection. For their respective densities \(p,q\),
+\begin{equation}\label{eq:cross}
+ q\le (1-p)^\alpha\qquad\text{if }\ \alpha\ge1,\quad b/m\le(1-a/m)^\alpha .
+\end{equation}
+At \(a,b>0\), \(m=a+b\), one has \(p+q\le1\). If both selections are nonempty and either host contains an \((m+1)\)-face, then \(p+q<1\).
+\end{lemma}
+\begin{proof}
+For the power inequality we give Wu's induction~\cite[Lemma 2.1]{wu}. Empty selections and rank zero satisfy the assertion directly. For positive ranks and a nonempty red selection, choose a label with positive red ambient incidence \(\theta\) whose incidence in the selection is at least \(\theta\). The sums of the two incidence vectors both equal \(a\). Let \(A,D\) be the missing red fractions in the link and deletion. Then \(A\le D\) and \(\theta A+(1-\theta)D=1-p\). In the blue deletion, selected faces meet the red link. In the blue link, selected faces meet the red deletion. The inequalities for the two inductions are
+\[
+ \frac{b}{m-1}\le\left(\frac{m-a}{m-1}\right)^\alpha,\qquad
+ \frac{b-1}{m-1}\le\left(1-\frac a{m-1}\right)^\alpha.
+\]
+The first follows by rescaling. The second follows by convexity at
+\(1-a/m=1/m+(1-1/m)(1-a/(m-1))\).
+The blue ambient incidence \(\phi\) is at most \(b/m\le(1-\theta)^\alpha\). Induction on \(a+b\) gives
+\[
+ q\le(1-\phi)A^\alpha+\phi D^\alpha
+     \le(\theta A+(1-\theta)D)^\alpha .
+\]
+In the second inequality the sides agree at \(D=A\), and the derivative on the right in \(D\) is at least \(\alpha(1-\theta)^\alpha D^{\alpha-1}\). A conditional branch with zero ambient mass contributes zero.
+
+For the strict assertion, give the large face to the red host. A label of strictly positive red selection bias gives \(A<D\). By \eqref{eq:incidence} with its strict clause, \(\phi\le b/m<1-\theta\), so the last comparison for \(\alpha=1\) is strict. If no red label is strictly biased, all red marginals equal their ambient values. Choose a common label of a selected red and a selected blue face. Its red deletion has positive selected density \(p\), and its blue link has positive selected density. If \(b=1\), a selected blue singleton forces red incidence one, a contradiction. For \(b\ge2\) the red deletion still has a face of size at least \(m\), larger than the new rank sum \(m-1\). Strict induction in the comparison with the blue link, which has positive ambient mass, proves the assertion.
+\end{proof}
+
+Fix labels \(x,y\). A face through just one of them gives an \emph{exclusive row} after removing that label. The two rows are cross-intersecting. Each ambient row is the level of a link followed by a deletion, with minimum facet size at least \(\mu-2\), or \(\mu-1\) if \(xy\) is a nonface. At the fourth level let \(a,b\) be the selected row sizes, \(L_x,L_y\) their capacities, \(c\) the selected number through both centres, \(M\) the missing number through both, and \(e\) the number avoiding them. Thus the common sector has size \(c+M\). At \(\mu\ge8\), exponent one gives
+\begin{equation}\label{eq:deficit}
+ a+b\le L=\max(L_x,L_y),\qquad
+ N=a+b+c+e\le\Delta+e-M.
+\end{equation}
+In particular, if \(xy\) is a minimum two-cover, a star dominates. At \(\mu\ge9\) the exclusive hosts have facets of size at least seven and both rows are positive, so the domination is strict. A one-cover already puts the family in a star. We may therefore concentrate on covering numbers three and four.
+
+\section{Four-uniform families with a three-cover}\label{sec:rows}
+A three-cover separates the family into singleton and doubleton traces. The row for a singleton controls the opposite doubleton row because each exterior pair in the latter must meet every triple in the former. This interaction gives a bound independent of the size of the ground.
+\begin{theorem}[Three-cover row bound]\label{th:rows}
+Let \(\A\) be an intersecting four-uniform family with \(\tau(\A)=3\). Fix a three-cover \(C\), and assume \(d_{\A}(T)\le4\) for every triple \(T\ne C\). Then
+\[
+             |\A|-d_{\A}(C)\le59 .
+\]
+In particular, if every triple has degree at most four, then \(|\A|\le63\).
+\end{theorem}
+\begin{proof}
+Write \(N=|\A|\), \(u=d_{\A}(C)\). For each \(i\in C\), let \(T_i\) be the family of exterior triples in the \(i\)-only row, and let \(G_i\) be the graph of exterior pairs in the row indexed by \(C\setminus\{i\}\). Write \(e_i=|T_i|,\ g_i=|G_i|\). Each singleton row is nonempty by minimality. Distinct singleton rows are cross-intersecting, and every edge of \(G_i\) is a two-cover of \(T_i\). In particular \(1\le\tau(T_i)\le3\). The six rows account for exactly \(N-u=\sum_i(e_i+g_i)\).
+
+In every \(T_i\), pair degrees are at most four. For any exterior \(v\), choose a member avoiding \(i,v\). It meets \(C\) and supplies at most three exterior points. Every triple through \(v\) in \(T_i\) must contain one of them. Thus vertex degrees are at most twelve. Meeting a fixed opposing triple gives \(e_i\le36\). Every \(G_i\) has maximum degree at most four, and a member of \(T_i\) covers it, so \(g_i\le12\). If some other row \(P\) has covering number three, these first two degree bounds in \(T_i\) improve to three and nine. For a pair take a triple of \(P\) missing it. Every distinct third label extending that pair in \(T_i\) must occur in this triple. For a vertex use a triple of \(P\) avoiding it and sum the three pair-degree bounds.
+
+\smallskip\noindent\emph{Counting two-covers.}
+
+Consider a nonempty triple family \(Q\) with no common point, with maximum pair degree \(d\) and maximum vertex degree \(s\). Write \(e=|Q|\) and let \(h\) denote its number of two-covers, with no repeated or ordered pairs counted. We use the following elementary tests.
+
+\begin{enumerate}\item Always \(h\le9\). Fix a triple. For each point in it, a triple avoiding that point supplies at most three possible partners. If there are at least three distinct triples, \(h\le7\). Indeed two disjoint triples have nine cross pairs, and a third, distinct triple misses at least two of these pairs. If the family is intersecting, each of the three avoiding witnesses meets the fixed triple, giving at most six covers with one exterior point. If there are \(l\) covers internal to the fixed triple, incidence with it also gives \(h+l\le9\). Thus \(h\le\min(6+l,9-l)\le7\).
+\item If all two-covers intersect one another, they form a triangle or a star (or there is at most one). In a triangle every triple contains a triangle pair, giving \(e\le3d\). A star of covers has at most three leaves, since a triple misses its centre. Two star edges imply \(e\le s+d\), by counting the triples through the centre and the triples through both leaves.
+\item If two covers are disjoint, say \(ab,cd\), then \(e\le4d\). For a third cover on these four points, say \(ac\), every triple contains one of \(ac,ad,bc\). Thus \(e\le3d\). A third cover such as \(av\) with \(v\) new gives \(e\le2d+2\), by counting triples containing \(ac\) or \(ad\), then the possibilities \(bvc,bvd\). A cover entirely off the four points gives \(e\le8\), since a triple must choose one point of each of three disjoint pairs.
+\end{enumerate}
+
+For \((d,s)=(4,12)\), these tests give \(h\le9,6,2,1\) respectively on \(e\le10,\ 11\le e\le13,\ 14\le e\le16,\ e\ge17\). For the third interval, a three-leaf star would force all triples missing its centre to equal the leaf triple, so \(e\le13\). For \((d,s)=(3,9)\), they give \(e+h\le15\) for \(e\le12\), and \(h\le1\) for \(e\ge13\). Indeed at \(e\le2\) use nine, at \(3\le e\le8\) use seven, at nine any cover outside four labels of two disjoint covers is impossible, giving at most six, and at ten or more a third cover alongside disjoint covers is impossible. In particular for \(e\ge10\) there are at most three two-covers. All tests also allow \(h=0\).
+
+If \(Q=T_i\) has a common vertex, \(e_i+g_i\le16\), improving to \(15\) in the \((3,9)\) case. We have \(e_i\le s\). When \(e_i\le3\), use \(g_i\le12\). If \(e_i\le4\) in the \((4,12)\) case the same argument works. In the remaining ranges there is a unique common vertex \(v\), since \(e_i>d\). Its deletion from the triples gives a graph with no common point and maximum degree at most \(d\). A selected opposite pair is either incident to \(v\) (at most four choices in \(G_i\)), or is a two-cover of this graph. There are at most four such covers by branching on an edge and, for each endpoint, an edge missing it. There are none when \(e_i>2d\). These estimates give the stated bounds.
+
+\smallskip\noindent\emph{Combining the three rows.}
+
+Call a row \emph{high} if its \emph{tail family} has covering number three. For any such row its opposite pair row is empty.
+
+\smallskip\noindent\emph{No high row.} A row with covering number two has \(e_i\le24\), by summing degrees at its two-cover. Its cost \(e_i+g_i\) is at most 19 for \(e_i\le16\) and at most \(e_i+1\) otherwise. The preceding common-vertex bound covers the other rows. If all \(e_i\le18\), the total is at most 57.
+
+Suppose a two-covered row \(T\) has \(e\ge19\). Fix its cover \(i,j\) and let \(L_i\) be the graph of pairs completing \(i\) in triples missing \(j\), and define \(L_j\) symmetrically. These graphs have maximum degree four. At most four triples contain both cover labels.
+
+If one graph, say \(L_i\), has at least nine edges it has no two-cover and has at most two three-covers. For the latter assertion, a degree-four vertex must occur in every three-cover, and its deletion leaves at least five edges with maximum degree four. Such a graph has at most two two-covers. Indeed two disjoint covers allow only four edges, and two incident covers force all edges missing their centre to equal the pair of leaves. A third cover then permits at most three edges or forces a common centre. If the original graph has maximum degree at most three, a three-cover requires exactly nine edges and three independent vertices of degree three. Any other three-cover omitting a vertex of the first consists of that vertex's three neighbors, all outside the first cover. All incidences then form \(K_{3,3}\), with two covers.
+
+If neither graph has nine edges, there are at least three distinct petals through the cover pair and the larger graph has at least eight edges. Name that graph \(L_i\). A triple transversal avoiding both \(i,j\) must contain all the petals, giving at most one choice. A triple transversal missing \(i\) but containing \(j\) must use a two-cover of \(L_i\). There is at most one, since two disjoint two-covers permit only four edges, and two incident ones permit only five at maximum degree four.
+
+In both alternatives there is a cover label \(i\) with at most two three-transversals of \(T\) avoiding it. Each other row has at most \(12+2=14\) members. Its cost is at most 17. For size at most ten use the seven two-covers bound as soon as there are three triples. For sizes 11 through 14 there are at most three two-covers. Indeed four covers would include two disjoint ones and would all be on their four labels, by test 3. Four edges on four vertices form a four-cycle or a triangle with a pendant edge. The cycle has just two minimal covers, both pairs. The latter graph has two minimal covering pairs and one further minimal covering triple. They allow at most \(2(4)+1=9\) triples. The common-vertex case was handled above. The total cost at a large row is at most \(25+17+17=59\).
+
+\smallskip\noindent\emph{Exactly one high row \(P\).} Write \(p=|P|\le36\). Each low row has degrees bounded by \((d,s)=(3,9)\). A two-covered low row has \(e\le18\), hence costs at most 19. If it has \(e\ge16\), at least seven triples contain one specified cover label \(i\) while missing the other, since the other vertex has degree at most nine. Their pairs form a graph with at least seven edges and maximum degree three, so no two vertices cover it. There are at most eight three-covers by branching on an uncovered edge through three steps. Every triple of \(P\) avoiding \(i\) must give such a cover, yielding \(p\le12+8=20\). Consequently, for \(p>20\) every low row costs at most 16.
+
+If \(p\ge29\), the subfamily of \(P\) avoiding any specified vertex has at least 17 triples, with pair degree at most four and vertex degree at most twelve. It has no one-cover, since \(\tau(P)=3\). It consequently has at most one two-cover. The triples of an opposite row containing the specified vertex use such two-covers, so every vertex there has degree at most one. Those triples are disjoint, and a low row consists of at most two of them. One triple gives cost at most \(1+12\). Two disjoint triples have at most nine two-covers and give cost at most eleven. Both opposite rows cannot have size one. Their two triples would intersect by cross-intersection, and their common vertex together with the centre of \(P\) would cover the entire selection because the pair row opposite \(P\) is empty. Each row is nonempty, so their combined cost is at most \(13+11=24\).
+
+Here \(p\le34\) as well. Take the two disjoint tails \(A,B\) of one low row, and a triple \(L\) in the other. It meets both. At least two pairs in \(A\times B\) miss \(L\). Each such pair occurs in at most three triples of \(P\), since their third point must be in \(L\). All other cross pairs occur at most four times. Every triple of \(P\) uses a cross pair, proving \(p\le 9(4)-2\).
+
+At \(p=28\), the subfamily of \(P\) avoiding any point has at least 16 triples and at most two two-covers. Opposite rows then have maximum vertex degree two and at most six members each, costing at most 15 each. The resulting four bounds are
+\[
+\begin{array}{c|rrrr}
+p & p\le20 & 21\le p\le27 & p=28 & p\ge29\\ \hline
+\sum_i(e_i+g_i) &20+2(19)&27+2(16)&28+2(15)&34+24
+\end{array}
+\]
+and their maximum is \(59\).
+
+\smallskip\noindent\emph{At least two high rows.} Every row now has the improved degree bounds \((3,9)\). Each high row has at most 27 members, since its triples cover another high row and a three-uniform family of covering number three has at most \(3^3\) three-covers (branch on an uncovered triple). If a high row has at least 19 members, its subfamily avoiding a specified vertex has at least ten with no common point and pair degree at most three. The two-cover tests give at most three possible partners in the sense of unordered pairs. Each opposite row has vertex degree at most three and size at most nine by meeting a fixed triple. At most one of the opposite pair rows can be nonempty and it has at most twelve edges. The total cost is at most \(27+2(9)+12=57\). Otherwise each high row has size at most 18. A possible low row costs at most 19, giving total at most 55.
+\end{proof}
+
+\subsection{Four points needed to cover}
+Let \(m(4)\) denote the maximum size of an intersecting four-uniform family of covering number four.
+\begin{theorem}[Covering number four]\label{th:m4}
+One has \(m(4)\le64\). More precisely, if \(t\) is the maximum triple degree, the bounds for \(t=1,2,3,4\) are \(37,62,63,64\), respectively.
+\end{theorem}
+Lin, Frankl and Wu~\cite[(1.4)]{lfw} already report \(m(4)\le64\).
+Frankl and Wang~\cite[(1.4), reference 12]{fw} attribute the upper bound to their forthcoming work on pseudo sunflowers. Frankl, Wang, Yang and Zhang also record it~\cite{fwyz}.
+\begin{proof}
+We give a proof of the Lin--Frankl--Wu bound~\cite[(1.4)]{lfw} using Theorem~\ref{th:rows} and elementary counts. Let \(\mathcal F\) have covering number four and put \(t=\max_{|C|=3}|\{A\in\mathcal F:C\subseteq A\}|\). Each triple \(C\) has an avoiding member, which must contain the fourth point of every member through \(C\). Hence \(1\le t\le4\).
+
+If \(t=4\), take a maximizing triple \(C\) and let \(P\) be its set of four petals. The only member disjoint from \(C\) is \(P\). After deleting it the covering number is exactly three. Indeed \(C\) covers the remainder, and any two-cover of the remainder, together with a point of \(P\), would cover \(\mathcal F\). The remaining family has triple degrees at most four. Theorem~\ref{th:rows} gives \(|\mathcal F|\le64\).
+
+For \(1\le t\le3\), take a maximizing triple \(C\), and let \(P\) be its set of \(t\) petals. Every member missing \(C\) contains \(P\). When \(t=3\), there are at most three such members by the triple degree at \(P\). When \(t=2\), choose a member \(D\) missing both petals. It meets \(C\), so it has at most three points outside \(C\). Every member missing \(C\) contains a petal pair and a point of \(D\setminus C\). The bound is consequently \(3t=6\). When \(t=1\) let \(p\) be the unique petal. An edge missing \(p\) meets \(C\), so every off-\(C\) member contains an exterior point \(u\) from a list of size at most three. For each such \(u\), choose an edge missing both \(p,u\). It also meets \(C\), so at most three exterior points can complete \(p,u\) to a triple of an off-\(C\) member. Each such triple occurs at most once. There are at most nine off-\(C\) members.
+
+
+Given \(i\in C\), let \(T_i\) contain the exterior triples of members whose trace on \(C\) is exactly \(\{i\}\), and write \(e_i=|T_i|\). Let \(g_i\) count members whose trace is exactly \(C\setminus\{i\}\). All three singleton rows are nonempty. For any \(p\in P\), the three-set \((C\setminus\{i\})\cup\{p\}\) has an avoiding member, and this member must meet \(C\) at \(i\) because every member missing \(C\) contains \(p\). Triples from distinct singleton rows cross-intersect, so each \(T_i\) has covering number at most three. Its pair degrees are at most \(t\). For any exterior point \(u\), an avoiding member for \(\{i,u,p\}\) meets \(C\) and has at most three exterior points. This holds also if \(u=p\), since every set of at most three points has an avoiding member. Each tail in \(T_i\) containing \(u\) must also contain one of these at most three points, giving a vertex-degree bound \(b=3t\).
+
+The exterior pairs counted by \(g_i\) cover \(T_i\), and their graph has maximum degree at most \(t\). All its edges meet any fixed triple of \(T_i\), hence \(g_i\le 3t=b\). If \(T_i\) needs a three-cover, then \(g_i=0\). In general \(e_i\le b\tau(T_i)\) by its vertex-degree bound. Every member either misses \(C\), contributes to exactly one of these six rows, or contains \(C\) and contributes to its \(t\) petals.
+
+When \(t=1\), each row and its opposite pair row together contain at most nine members, giving \(3(9)+1+9=37\). When \(t=2\) we have \(b=6\). Each term \(e_i+g_i\) is at most 18. This gives \(|\mathcal F|\le3(18)+2+6=62\).
+
+For \(t=3\) we spell out the two-cover count in the form needed here. Let \(S\) be a family of triples with vertex degrees at most nine, pair degrees at most three, and covering number at least two. It has at most nine two-covers. To count them, fix a triple, choose a first cover point in it, and choose a second point from a triple missing the first. For \(|S|\ge10\) it has at most three two-covers, and for \(|S|\ge13\) at most one. Indeed two distinct covers sharing a point account for at most \(9+3\) triples, and two disjoint covers account for at most \(4\cdot3\). To see the assertion at ten, pairwise intersecting covers form a triangle or a star. A triple missing the star centre contains every mate. If there are disjoint covers \(ab,cd\), a third cover on their four vertices (say \(ac\)) forces every triple to contain \(ac,ad\) or \(bc\), giving at most nine. A third cover \(as\) with one new point forces every triple to contain \(ac\) or \(ad\), or to be \(bsc\) or \(bsd\), giving at most eight. When both its points are new, every triple chooses one point from each of three disjoint pairs, also giving eight.
+
+A row with \(\tau(T_i)=1\) therefore costs \(e_i+g_i\le18\). A row of covering number two costs at most 19. In fact \(e_i\le18\), and the bounds on its number of two-covers are respectively \(9,3,1\) for \(e_i\le9,10\le e_i\le12,e_i\ge13\). If every row of covering number three has at most 18 triples, the total is at most \(3(19)+3+3=63\).
+
+Otherwise choose a row \(T\) of covering number three with \(e\ge19\). For every point \(u\), the subfamily avoiding \(u\) has at least \(e-9\) triples and has covering number at least two. The last two points of every opposite-row triple through \(u\) form a two-cover of this subfamily. If \(19\le e\le21\), the other rows thus have vertex degrees at most three, hence size at most nine by meeting a fixed member of \(T\). The total is at most \(21+2(9+9)+3+3=63\). If \(e\ge22\), the opposite vertex-degree bound is one, and the total is at most \(27+2(3+9)+3+3=57\).
+\end{proof}
+
+\section{Small ambient stars and small selections}\label{sec:hosts}
+A fourth-level star is large at a vertex belonging to several different facets. There is also a complementary restriction when no vertex belongs to many facets. The following scalar form of the projective trace inequality supplies that restriction~\cite{trace,prior}.
+\begin{lemma}\label{lem:allocation}
+For any intersecting family \(\A\) of four-sets on a finite ground \(V\) with \(|V|\ge8\), there are numbers \(p_i\ge0\) summing to one such that
+\[
+       \left|\A\cap\binom H4\right|\le35\sum_{i\in H}p_i
+       \qquad (H\in\textstyle\binom V8).
+\]
+\end{lemma}
+\begin{proof}
+Give each \(i\in V\) an independent standard Gaussian column \(u_i\in\mathbb R^8\). In \(L=\bigwedge^4\mathbb R^8\), of dimension \(70\), let \(W\) span the wedges \(u_A\) of the four columns of each \(A\in\A\), in a fixed order. The Hodge star \(*\) is orthogonal and \(*^2=1\). Since intersecting wedges have a repeated column in their exterior product, \(W\perp *W\). Let \(Z\) be the difference of the orthogonal projectors onto \(W,*W\). Then \(\|Z\|_{\rm HS}^2=2\dim W\le70\) and \(*Z*^{-1}=-Z\). Its expectation commutes with coordinate sign changes and permutations of \(\mathbb R^8\), by Gaussian invariance. Sign changes annihilate all off-diagonal entries in the exterior basis, and permutations equate the diagonals. Antisymmetry under \(*\) now gives \(\E Z=0\).
+
+Write \(P_SZ=\E[Z\mid(u_i)_{i\in S}]\). Order \(V\) and put \(D_i=P_{[i]}Z-P_{[i-1]}Z\). Independence gives \(P_SP_T=P_{S\cap T}\). In particular \(P_HD_i=0\) for \(i\notin H\), and for \(i\in H\) the terms are orthogonal martingale differences on the columns in \(H\). Thus
+\[
+ \E\|P_HZ\|_{\rm HS}^2\le\sum_{i\in H}\E\|D_i\|_{\rm HS}^2,
+ \qquad \sum_i\E\|D_i\|_{\rm HS}^2=\E\|Z\|_{\rm HS}^2\le70 .
+\]
+On an eight-set \(H\) the columns form a basis almost surely. Its selected wedges are independent and known given \(H\). On their span and its orthogonal Hodge image \(P_HZ\) acts respectively as \(+I\) and \(-I\), because \(Z\) does so for every completion. The squared norm is therefore at least \(2|\A\cap\binom H4|\). Set \(p_i=\E\|D_i\|_{\rm HS}^2/70\) and put the leftover mass on any vertex.
+\end{proof}
+
+We use the complete-ground theorem of Frankl and Wang~\cite[Theorem 1.9, Proposition 2.1 and (5.4)]{fw}. For \(n\ge8\), an intersecting four-uniform family on \(n\) points with \(\tau\ge3\) has size at most \(13n-69\). At eight this is complementary pairing. For \(n>8\) their proposition reduces \(\tau\ge3\) to \(\tau=3\) without decreasing size, and their theorem identifies the extremal size. In their Example 1.7 the three sets off the centre are \(U,V+s,V+t\), where \(U,V\) are disjoint of sizes four and three and \(s,t\) are distinct in \(U\). There are \(30+12(n-8)\) centre tails meeting both \(U,V\), and \(n-6\) further tails containing \(s,t\) and avoiding \(V\). Adding the three off-centre sets gives \(13n-69\).
+
+\begin{lemma}\label{lem:host8}
+Suppose \(\mu\ge8\) and \(\tau(\A)\ge3\). Then \(N\le\Delta\) if \(\min(N,\Delta)\le74\), or if the selected faces have at most eleven vertices in their union.
+\end{lemma}
+\begin{proof}
+Choose one eight-point host for every selected member and discard duplicate hosts. They meet pairwise, and their full fourth levels occur in the ambient complex. Denote their collection by \(\mathcal H\). It is enough to prove the result when \(\Delta_4\le74\). Indeed the small-family assertion then follows immediately, and on eleven points the complete-ground Frankl--Wang bound~\cite{fw} is \(13\cdot11-69=74\). Pad a smaller ground to eleven.
+
+Call two hosts close if their intersection has at least six points. The following observation will control any point belonging to at least three hosts. Let \(H_1,H_2,H_3\) be distinct hosts through \(x\) and suppose \(k=|H_1\cap H_2|\le5\). The first two give \(70-\binom{k-1}{3}\) at \(x\). If \(H_3\) introduces a new label, the 15 four-sets through it and \(x\) raise the star above 74. Otherwise put \(a=|H_1\cap H_3|\), \(b=|H_2\cap H_3|\). The common intersection has size \(a+b-8\) between one and \(k\), with \(a,b\le7\). Inclusion--exclusion gives
+\[
+ 105-\binom{k-1}{3}-\binom{a-1}{3}-\binom{b-1}{3}
+     +\binom{a+b-9}{3}\ \ge75.
+\]
+Here \(1\le k\le5,\ a,b\le7,\ 1\le a+b-8\le k\). Minimizing over these integers gives the displayed bound. Thus all pairs in three hosts through a point are close. To see transitivity, suppose \(H_1,H_2\) and \(H_2,H_3\) are close. They share at least four points inside \(H_2\), and the preceding observation applies. It defines classes of mutually close hosts.
+
+First suppose every ground point is used by at most two hosts. Lemma~\ref{lem:allocation}, summed over the hosts, gives \(|\mathcal A|\le 35\max_v|\{H:v\in H\}|\le70\). If any two hosts meet in at most three points, their star at a common point already has size 70. Otherwise their pair intersections have size at least four, and the intersections inside any host with all the others are disjoint. There are at most three hosts. One is immediate by simplex EKR. Two are dealt with below. For three, all the common parts are disjoint four-point blocks \(A,B,C\), and the hosts are \(AB,BC,CA\), where juxtaposition denotes union. This system has a fractional partition into disjoint triples of four-faces of total weight 69. Use the partition into three whole blocks with weight one. For each cyclic direction choose one face with three points of the first block and one of the next, cyclically partitioning the ground. Choose the omitted point uniformly in each block. Give each of these two laws weight 16. Finally split each block uniformly into two halves, assign one half to each adjacent block pair, and give this law weight 36. A pure face, a face of type \((3,1)\), and a face of type \((2,2)\) each receive total weight one. An intersecting selection uses at most one face per partition, giving 69, the ambient star size.
+
+\smallskip\noindent For two hosts with overlap \(4\le k\le7\), identify their complements of the common set \(W\) by any bijection. The images of all selections on the resulting eight-set are intersecting and hence number at most 35. A face counted twice in addition to this projection has a nonempty outside part and appears in each copy. The traces on \(W\) of all such double faces are mutually intersecting, as one sees by comparing a copy in the first host with any copy in the second. For each trace \(T\) of size at most three there are at most \(\binom{8-k}{4-|T|}\) choices. For \(k=6,7\) simplex EKR on each eligible trace rank gives the star upper bound \(35-\binom{k-1}{3}\) on their weighted sum, by counting faces of a star having a nonempty outside part. For \(k=4,5\) start with all nonempty traces of size at most three and give \(T\) weight \(w_T=\binom{8-k}{4-|T|}\). If \(T\in F\), the maximum weight satisfies
+\[
+ B(F)=\max\bigl(B(F-\{T\}),\,w_T+B(\{U\in F-\{T\}:U\cap T\ne\varnothing\})\bigr),
+ \qquad B(\varnothing)=0 .
+\]
+This partitions the choices according to whether they contain \(T\). The optima are respectively 34 and 31. Thus \(|\mathcal A|\le70-\binom{k-1}{3}\), the common-vertex star size.
+
+\smallskip\noindent It remains to consider a point in at least three hosts. Its close class \(\mathcal C\) has at least three hosts. If its minimum pair overlap is six, take a pair attaining six. Every other host in the class meets both in at least six points, so has a point in their intersection. If it introduced an outside point, their star of size 60 would gain 15, impossible. Hence the whole class sits on their ten-point union. If there were an outside host, its intersection with each class host would supply a label private to that host within the class, since otherwise the three hosts through that label would all be close. Each class host omits just two points of the ten-set. There are then at most three class hosts. With three, each must omit precisely the two private labels of the others, leaving every pair with overlap seven. This contradicts the chosen overlap six. Thus all selected sets lie on ten labels. They number at most 61 by Frankl--Wang. A third class host through a common point of the chosen pair adds at least five to its 60. Indeed choose one label in the third host outside the first, and one outside the second. If distinct, they and the common point have five completions. If equal, that one label and the common point have fifteen. All are new to the star, which consequently has size at least 65.
+
+If the minimum overlap is seven, either the class is supported on nine points or all its hosts consist of a common seven-set and one distinct tip. To see this, take a pair \(U+s,U+t\). An eight-host missing a point of \(U\) has to contain both tips, which excludes every fresh tip together with \(U\). In the nine-point case three hosts have no private label, so no outside host is possible. There are at most 48 selections and the first two hosts already give a common-vertex star of size 50. For the common seven-set, a core star has size \(20+15|\mathcal C|\), whence \(|\mathcal C|=3\). With no other host there are again ten labels and at most 61 selected faces against a star of size 65. Otherwise each outside host meets a class host only in its tip. There is at most one outside host, since two with a tip in common with a class host would belong to the same close class. Every selection hosted in this outside host contains all three tips (it meets a selected member from each class host chosen originally), so there are at most five such selections. Every selection in a class host contains its tip because it must meet an outside selection. For distinct tips the corresponding families of three-tails on the seven-set are cross-intersecting. Their pairwise sums are at most 35 because the disjointness bipartite graph between two copies of its 35 triples is regular and has a perfect matching. Summing the three pair bounds gives at most 52 class members. The total at most 57 is smaller than the core star of size 65.
+\end{proof}
+
+
+\begin{lemma}\label{lem:host9}
+If $\mu\ge9$, $\tau(\I)=3$, and $\min\{|\I|,\Delta\}\le110$, then $|\I|<\Delta$.
+\end{lemma}
+\begin{proof}
+We may assume $\Delta\le110$. Choose a nine-point subset of a facet containing each selected member. The chosen hosts meet pairwise. On $s\ge9$ points Frankl and Wang's complete-ground bound for an intersecting four-family of covering number at least three is $13s-69$~\cite{fw}, where unused labels may be added. A common nine-point host gives at most $48<56$ members. Otherwise let $k$ be the smallest overlap of two hosts. Their common vertex gives a star of size $112-\binom{k-1}3$, so $k\ge5$. If $k=5,6,7$, every third host meets the overlap in at least $2k-9$ points. A new point outside the union gives 21 fresh four-sets through a common point, yielding stars of size at least $129,123,113$, respectively. Hence all selections lie on $18-k$ points. Their bounds $100,87,74$ are smaller than the two-host stars $108,102,92$.
+
+If $k=8$, start with $U+a,U+b$ for $|U|=8$. A host missing a point of $U$ must contain both tips and seven points of $U$, excluding every new tip. In this case ten labels give at most 61 selections against a star of at least 77. Otherwise all hosts share $U$. With $h$ tips a core star has size $35+21h$, so $h\le3$, and at most eleven labels give at most $74<77$ selections.
+\end{proof}
+
+\section{Cofacial pairs and missing extensions}\label{sec:pairs}
+We now work at the weak endpoint. If some intersecting selection has \(N>\Delta\), a maximum selection in the same host also has this property. Replace the host by all eight-subsets of its facets and their subsets. This preserves the entire fourth level, every fourth-level star, and the maximality of the selection. By \eqref{eq:deficit}, Theorem~\ref{th:m4} and Lemma~\ref{lem:host8}, a maximum violation must have
+\begin{equation}\label{eq:range}
+ \tau(\A)=3,\qquad \Delta\ge75,\qquad N\ge76 .
+\end{equation}
+
+Fix a cofacial pair \(P=xy\). Let \(E\) be the selected sets avoiding it, called its \emph{defects}, and put \(e=|E|\). The link of \(P\) is a union of simplices on six-sets, which we call blocks. A pair in a block gives an ambient member through \(P\). Let \(M\) count those members missing from the selection, and let \(d_x,d_y\) be the sizes of the two ambient stars. Equation~\eqref{eq:deficit} gives
+\begin{equation}\label{eq:Me}
+                         M\le e-1 .
+\end{equation}
+For a maximal selection, the missing pairs are exactly those disjoint from some defect. Indeed the extension of \(P\) by a pair meeting all defects intersects every member, so maximality includes it.
+
+If \(M=e-1\), \eqref{eq:deficit} forces \(N=\Delta+1\) and \(a+b=L\). Both exclusive rows are positive. Otherwise equality fills an entire exclusive host, and each defect meets every triple on any pair-link block. It must therefore lie in that block, giving \(e\) distinct missing complementary pairs. With both rows positive Lemma~\ref{lem:cross} rules out a seven-face in either exclusive host. Every eight-facet through either centre consequently contains both. If \(\partial_j\mathcal L\) denotes all \(j\)-sets in the pair-link blocks, we have proved
+\begin{equation}\label{eq:equality}
+                  N-1=d_x=d_y=|\partial_2\mathcal L|+|\partial_3\mathcal L|.
+\end{equation}
+
+\begin{proposition}[Absorption at a cofacial pair]\label{prop:absorb}
+For an intersecting four-family of covering number three in a host with \(\mu\ge8\), the existence of a cofacial pair with \(e\le4\) implies \(N\le\Delta\). The same conclusion holds for \(5\le e\le7\) if each triple is in at most four defects.
+\end{proposition}
+The statement also applies before making the whole family maximal. In its proof we may fill just the pair sector by all compatible extensions of \(P\). This preserves \(E\) and intersection. It preserves the absence of a two-cover, even if a former three-cover ceases to cover. Lemma~\ref{lem:host8}, \eqref{eq:Me}, and \eqref{eq:equality} only require the absence of a two-cover. Appendix~\ref{app:defects} gives the full proof. The following shorter argument explains the cap of three which arises at a spanning pair.
+
+\begin{lemma}\label{lem:cap3}
+In the setting of \eqref{eq:range}, assume that every triple occurs in at most three defects at \(P\). Then \(e\ge7\). If the defects have exactly one common point, \(e\ge8\).
+\end{lemma}
+\begin{proof}
+Let \(J\) be the graph of missing ambient pairs in the pair link. By maximality these are precisely the pairs missing at least one defect. If all defects are internal in a block, their complementary pairs already give \(M\ge e\). In every block a noninternal defect thus forbids a triangle, or a clique of order at least four if its trace has size at most two. When that block has only one missing triangle, at least \(e-(M-3)\ge4\) defects contain the three points outside the triangle. Indeed the noninternal defects have exactly that trace, and each exceptional internal defect uses a different missing edge outside the triangle. This violates the triple cap. Thus each block contains at least two missing triangles. (A trace of size at most two already forbids a four-clique.) For \(M\le4\) this is impossible. For \(M=5\) the two triangles make a diamond and use all five edges. In each block its other two points lie in every defect, since omitting one would require a four-set to contain all five partners. When \(e\ge4\), the triple cap gives at most two common points. If there are two, there is only one block. With fewer than two common points no block is possible. For \(e\le6\), \eqref{eq:Me} leaves only \(M=5=e-1\), and \eqref{eq:equality} on one block would give \(N-1=35\). For \(e=7\) and just one common point, \(M\le5\) has already been excluded. With \(M=6=e-1\), two triangles in a six-edge graph allow at most six nonisolated vertices. Indeed disjoint triangles use all six edges, triangles meeting once use all six, and triangles sharing an edge leave only one extra edge. Every block vertex outside the common intersection has a missing neighbour in its block, by the same five-partner argument and maximality. Hence the link has at most seven vertices, and \eqref{eq:equality} gives \(N-1\le\binom72+\binom73=56\).
+\end{proof}
+
+\begin{example}[Three pair deficits on seventeen labels]\label{ex:deficit}
+Let the core be \(C=\{x,y,z\}\), and take distinct exterior labels \(v\), a three-set \(S\), and \(q_1,\ldots,q_{10}\). Let \(H=C\cup S\cup\{v,q_1\}\). Select \(C+p\) for the five petals in \(H\setminus C\), and for each \(t\in C\) select \(t+S\) and all \(\{t,v,s,q_j\}\) with \(s\in S\), allowing all ten \(j\) at \(x,y\) and the first four at \(z\). Two rows meet through \(v\), through \(S\), or through their centre when it is shared. To rule out two-covers, a pair must meet \(C\) to hit its five petals. Two core labels miss the remaining singleton row. For any one core label the other two singleton rows have empty total intersection (the tail \(S\) and the choices of all three distinct \(s\)'s suffice). Thus the covering number is three.
+
+In addition to \(H\), host the singleton-row selections in facets \(\{t,v\}\cup S\cup\{q_i:i\in B\}\), using blocks of indices \(123,456,789,\{8,9,10\}\) at each of \(x,y\), and \(123,234\) at \(z\). There are 11 distinct eight-facets and 17 labels. The resulting family has \(N=80\), \(\Delta_4=196\), and its heavy triples are \(C\) and the six sets \(\{t,v,s\}\) with \(t=x,y\) and \(s\in S\). The only hosting facet for each of the three pairs of \(C\) is \(H\). The missing count is ten for each pair. The defect counts are 13 for \(xy\) and 31 for each of \(xz,yz\). The large stars at \(S\cup\{v\}\) dominate the selection. For distinct \(s,s'\in S\), the omitted ambient member \(\{z,v,s,s'\}\) meets every selected set, and adding it makes the previously fourfold triple \(zvs\) heavy outside \(xy\).
+\end{example}
+At all three pairs of the cover in Example~\ref{ex:deficit}, the defects outnumber the missing pair extensions. A comparison using only these three differences therefore misses the large stars elsewhere in the host. Passing to a maximum family forces every cofacial three-cover to be heavy. The next two sections use that constraint to identify the possible arrangements of heavy triples and the rows each arrangement permits.
+
+\section{Heavy triples and small intersection supports}\label{sec:boards}
+For any uniform intersecting selection, write \(\K\) for its heavy triples. These triples form an intersecting family of covers. Indeed, a heavy triple missing another would have to meet all five distinct tips on the other. In a maximum selection every cofacial three-cover belongs to \(\K\), since every ambient extension can be added and an eight-facet supplies at least five of them. A pair belongs to at most four heavy triples if \(\tau(\A)=3\), since a selected member missing the pair contains all their third points. In particular, a nonempty \(\K\) has covering number at most three because any of its members covers it.
+
+Write \(A\cap W\) for the \emph{trace} of \(A\) on specified labels \(W\). An intersection support is a set \(W\) on which all pairs of selected members already intersect. Merely knowing the support of \(\K\) does not establish this property for \(\A\). The difference matters in the last part of the next lemma. The exchange certificates are those of~\cite[Appendix A]{prior}.
+\begin{lemma}\label{lem:boards}
+Let \(\I\) be an intersecting selection of four-faces. If every selected four-set has at least three points in $W$, and all selected sets intersect on $W$, their number divided by the largest ambient star centred in $W$ is bounded as follows.
+\[
+\begin{array}{c|cc}
+ &\mu\ge8&\mu\ge9\\ \hline
+ |W|=6&1&45/56\\
+ |W|=7&1&(35+b)/56
+\end{array}
+\]
+Here $b$ is the number of distinct three-traces when $|W|=7$. If the selection admits an intersecting family $\K$ of triple transversals with $\tau(\K)=3$, then $|\I|\le\Delta$ at eight and $|\I|\le7\Delta/8$ at nine, including intersections outside the support of $\K$.
+\end{lemma}
+\begin{proof}
+Write $f_T$ for the number of ambient four-faces of exact trace $T$ on $W$. For $V\subseteq W$, put $h(P)=\sum_{T\cap V=P}f_T$. For $i\in P$ and $L\subseteq V\setminus P$, exchange in a hosting facet of size at least $m$ gives
+\begin{equation}\label{eq:board}
+ (m-4-|V\setminus P|+|L|)h(P)\le
+ (5-|P|)h(P-\{i\})+\sum_{j\in L}h(P-\{i\}+\{j\}).
+\end{equation}
+Indeed at least the coefficient on the left counts possible replacements of $i$ by points outside $V$ or in $L$. At an outside replacement there are at most $5-|P|$ reverse choices and at a named one there is just one. Also $\sum_{T\ni i}f_T\le\Delta_W$ for every $i\in W$.
+
+For six labels orient every complementary pair of triples, extending the observed intersecting traces arbitrarily. The winning traces are the ten chosen triples and all 15 four-sets. On seven labels let $B$ consist of the $b$ observed triples. Winning traces are the members of $B$ and the four-sets other than their complements. All actual selected traces are winning in each construction. Average the nonnegative vector $(f_T)$ under the stabilizer of the chosen system and use its one value per orbit. The objective is the sum of these values times the numbers of winning traces in their orbits.
+
+Write each exchange as a row with right side zero (left minus right in \eqref{eq:board}), and each star as a row with right side $\Delta_W$. For nonnegative rational multipliers, check that their row combination dominates the winning coefficient in every column and that their sum on the star rows is the indicated factor. This proves the upper bound for \emph{every} feasible nonnegative vector. In the finite calculation a column is an orbit of subsets of \(W\) of size at most four under the stabilizer of the chosen triples. A row coefficient is the sum of the original coefficients in that orbit. The certificate supplies only nonnegative rational row weights. The verifier constructs the rows afresh, clears the denominators and checks the domination coordinate by coordinate. On six labels there are 13 representatives whose disjoint orbits exhaust the $2^{10}$ orientations. On seven labels there are 604 representatives of intersecting triple systems. Their orbits have total size $1{,}278{,}686$, which is also the number obtained by recursively either discarding the first available triple, or including it and discarding every disjoint triple. Explicitly, for a pool \(F\) of triples choose its first triple \(t\) and set \(F'=F-\{t\}\). The number of intersecting subfamilies is
+\[
+ R(\varnothing)=1,\qquad R(F)=R(F')+R(\{u\in F':u\cap t\ne\varnothing\}).
+\]
+Distinct canonical representatives, with orbit sizes \(7!/|\operatorname{Stab}(B)|\), account for that entire count. Both values of \(m\) are checked on every representative. All six-label certificates use $L=\varnothing$, as do all but one of the 1,208 seven-label certificates. On an $m$-point simplex all winning traces give $35,45$ faces on the six-label construction and $35+(m-8)b$ on the seven-label construction, showing equality at $m=8,9$.
+
+We give the support argument because it also governs the classification below. If every two distinct triples of $\K$ meet in exactly one point, a triple missing a fixed point meets its incident triples in distinct labels. Degrees are thus at most three. If all degrees were at most two, a fixed triple would meet at most three others. Four or fewer pairwise intersecting sets can be covered by two points by pairing them. Hence some point has degree three. Its three triples occupy seven labels, and every other triple must hit their three disjoint two-point remainders.
+
+In the nonlinear case take $abx,aby$. A triple missing $a,b$ must be $xyz$, with $z$ a fifth label. A triple containing $a$ or $b$ also meets $xyz$, and a triple missing both must contain $x,y$. Thus every triple uses at least two labels of $Q=\{a,b,x,y,z\}$. For each outside label $v$ the pairs completing it on $Q$ include two disjoint pairs because a triple missing one such pair must meet its extension at $v$. For distinct outside labels the pair families cross-intersect. Fix a matching of size two at the first outside label. A matching at another outside label must use its four endpoints and be one of the other two perfect matchings. Two outside labels cannot use the same matching. If all three matchings occur, all pairs at outside labels are supported on those four endpoints. An all-core triple must cover the six edges on them and hence is contained there. This would remove the fifth label of $Q$ from the support, a contradiction. Thus $\K$ is supported on at most seven labels.
+
+Pad the support to seven labels $W$. Each selected face uses at least three of them. All actual three-traces are triple transversals of $\K$. On seven labels there are 25 orbits of intersecting triple systems of covering number three, each with at most 14 triple transversals. Filtering the complete list of \(604\) orbits by testing all \(21\) pairs gives \(25\) such orbits and \(32{,}615\) labelled kernels. For each representative one lists all triples in \(W\) that meet each of its members. Two disjoint actual three-traces must occur once each, with the same fourth label. At nine discard one at a time until the retained three-traces intersect. With $q$ discarded and $b'$ retained distinct traces, the four-traces already intersect everything on $W$. Hence
+\[
+ |\I|\le(35+b')\Delta/56+q\le(35+b'+q)\Delta/56\le49\Delta/56
+\]
+since $\Delta\ge56$ and $b'+q\le14$.
+
+At eight take $S=\K\cup\{\text{actual three-traces}\}$. Each selected four-trace avoids the complements of all members of $S$. If $S$ is intersecting the first part applies. Otherwise let $U$ be the members of $S$ disjoint from another member. Both are actual traces, of multiplicity one. For $T\in U$ allow a selected count $0\le g_T\le f_T$, $35g_T\le\Delta$, where the last bound uses $\Delta\ge35$. The objective uses $g_T$ in place of $f_T$ for these conflicting triples. Enumerate all $\K\subseteq S$ inside the list of triple transversals for each of the 25 kernels. There are 33 inequivalent conflict systems. For each of them the certificate gives a nonnegative rational linear combination of \eqref{eq:board}, the star and the two new inequalities, dominating the objective with right side $\Delta$ for that system. For these extensions the two constraints at a conflicting orbit have rows \(g-f\le0\) and \(35g\le\Delta\). Orbit sizes enter the objective as before. This certifies all the multiplicities left unspecified by the support argument.
+\end{proof}
+
+\begin{lemma}[At most one active pair]\label{lem:active}
+Let \(|W|=6\) and let \(\tau(\A)=3\). Suppose every selected four-set meets \(W\) at least twice, and at most one pair occurs as an exact trace. At \(\mu\ge8\) one has \(N\le\Delta\).
+\end{lemma}
+\begin{proof}
+With no two-trace row, orient any conflicting pair of triples toward either side. A hosting facet for that side supplies at least two ambient completions outside $W$, which replace the original two faces. All resulting traces intersect on $W$. If just one two-trace row $P$ is active, a member missing $P$ must have a three-trace and one exterior label common to all tails in that row. Indeed its trace cannot be the four-face \(W-P\), disjoint from every member in the row. Its exterior point must hit every tail. With two or more distinct pair tails their common point \(v\) is unique, so every member missing \(P\) contains \(v\). Orient conflicts towards a side meeting $P$. The replacement tails meeting \(P\) meet all members of its row in \(P\), and every retained member missing \(P\) meets that row at \(v\). This retains the size and yields an intersection support $W+v$ of traces of size at least three.
+
+If the $P$-row is a singleton, delete it. Pay for it by adding $W-P$ if that four-face is ambient, since it was previously forbidden and meets every retained triple. Otherwise every facet uses at most five points of $W$. The three-trace $T$ of a member missing $P$ admits at least three completions outside $W$. At most two members were selected on $T$ and its complement together, because all completions of $T$ must hit the singleton row. Orient toward $T$ using three completions. Orient any other conflicts as in the case of zero active pairs. In both singleton alternatives we obtain at least the original size on a six-label intersection support. Apply Lemma~\ref{lem:boards}.
+\end{proof}
+
+\begin{lemma}\label{lem:exceptions}
+Let $\K$ be the heavy triples of $\I$. Suppose $\tau(\I)=3$, $\tau(\K)=2$, and no pair covering $\K$ is contained in a heavy triple. Then $|\I|<\Delta$ at $\mu\ge9$ and $|\I|\le\Delta$ at $\mu\ge8$.
+\end{lemma}
+\begin{proof}
+Every pair inside a heavy triple is missed by another heavy triple. This suffices for the nonlinear seven-point support argument just given. The linear degree-three case also works unchanged. If all degrees are at most two then there are at most four edges, and each point has degree at least two since another triple misses its complementary pair. Thus there are at most six points in that case.
+
+On seven labels take each of the \(604\) representatives of intersecting triple systems in Lemma~\ref{lem:boards}. Form the set of all pairs hitting every triple, and retain the system if this set is nonempty and disjoint from the union of the pair shadows of its triples. Up to permutations there are two resulting systems, both supported on a six-set $W$. Number its points \(0,\ldots,5\) and encode each subset by the sum of \(2^i\) over its labels. The systems and their hitting pairs are
+\[
+ \begin{array}{c|c}
+ \{7,11,21,25,44,50\}&\{33\}\\
+ \{7,25,42,52\}&\{12,18,33\}.
+ \end{array}
+\]
+Their disjoint labelled orbits account for all 840 systems counted by the recurrence. The second is the Pasch configuration. Its three hitting pairs partition $W$. The eight triples using one label of each pair are the four heavy triples and their complements.
+
+Every member of $\I$ uses at least two labels of $W$. For a two-trace $P$, its exterior two-tails form a graph of maximum degree four, as a larger degree gives a heavy triple outside $W$. A selected member missing $P$ gives a cover of at most two exterior points, so the row size is at most eight. Two active two-trace rows of the Pasch system have cross-intersecting tail graphs and total size at most nine. Indeed, if one graph has at least five edges, it has two disjoint ones, so the opposite graph lies in their $K_{2,2}$. It cannot also contain a disjoint pair, so has at most two adjacent edges. If it has two, the first graph has at most five edges (through their centre or the pair of their leaves). If it has one, use the eight-edge bound. For three active rows, summing the pair bounds gives total at most 13.
+
+At nine Lemma~\ref{lem:host9} allows us to assume $\Delta\ge111$. Discard the two-trace rows, and at most six members to orient the conflicting complementary three-traces. Each such trace occurs just once and at least four pairs have a forbidden complement of a heavy triple. The six-label estimate gives $|\I|\le45\Delta/56+13+6<\Delta$.
+
+At eight, Lemma~\ref{lem:host8} allows us to assume \(\Delta\ge75\). The zero- and one-row cases follow from Lemma~\ref{lem:active}.
+With two or three active pairs the system is Pasch. Each heavy triple has ambient degree at most $\Delta(3/7)(2/6)=\Delta/7$. Four-traces containing no heavy triple are precisely the complements of the three hitting pairs, and an active pair excludes its complement. Outside the heavy triples and their forbidden complements there are six complementary pairs of three-traces. Each has pattern $(2,1,0)$ on the three hitting pairs, up to order, and contributes at most four selections (at most four on one side, or one per conflicting side). With two active rows there are exactly two complementary pairs indexed by these two active coordinates as the doubled and omitted coordinates. Each side misses an active row and has at most two exterior choices, so these pairs contribute at most two apiece. This gives
+\[
+ |\I|\le4\Delta/7+2\cdot2+4\cdot4+9+1=4\Delta/7+30<\Delta .
+\]
+With three active rows every side misses an active row, giving $|\I|\le4\Delta/7+12+13<\Delta$. This proves both assertions.
+\end{proof}
+
+\section{A hitting pair contained in a heavy triple}\label{sec:kernel}
+In this section write \(K=\K\). Return to a maximum family satisfying \eqref{eq:range}. If \(\K\) is empty, Theorem~\ref{th:rows} gives \(N\le63\). If \(C\) is its only triple, use \(C\) as the three-cover in that theorem. Applying \eqref{eq:incidence} twice in successive links shows that every triple has ambient degree at most \((3/7)(2/6)\Delta=\Delta/7\). Hence
+\(N\le59+\lfloor\Delta/7\rfloor\le\Delta\) for \(\Delta\ge75\).
+Lemma~\ref{lem:boards} deals with \(\tau(\K)=3\), and Lemma~\ref{lem:exceptions} with \(\tau(\K)=2\) when no covering pair lies in a heavy triple. In the remaining cases a heavy triple \(C=xyz\) contains a pair \(P=xy\) hitting every heavy triple. We call such a pair a \emph{spanning pair} and any heavy triple containing one a \emph{spanning triple}.
+
+\subsection{The row opposite a spanning pair}
+Let \(P=xy\) meet every heavy triple and be contained in the heavy triple \(C=xyz\). The members missing \(P\) all have the form \(z+Q\). Write \(T\) for their exterior triples. Each singleton row of \(C\) is nonempty, and the \(x\)- and \(y\)-only rows supply three-transversals of \(T\).
+
+Every pair \(a,b\) has degree at most three in \(T\). Otherwise \(zab\) would be a cover because a member avoiding it must meet \(C\) through \(x\) or \(y\), leaving at most three exterior points to meet four distinct tips. This ambient three-cover would be heavy and would miss \(P\). Similarly the vertex degrees in \(T\) are at most nine. To see this, choose a selected member missing \(z,a\), and sum pair degrees over its at most three exterior points. All triples in the defect family \(z+T\) have degree at most three.
+
+\begin{enumerate}\item If \(\tau(T)=1\), let \(v\) be common to its triples. They give a graph \(G\) after deleting \(v\), with maximum degree three. Its edge count \(e\) is at most nine. By Lemma~\ref{lem:cap3}, \(e\ge7\). No two points cover \(G\), since two vertices meet at most six edges. For \(e=7\), all ambient pairs of the pair link avoiding \(z,v\) are missing. Removing \(z,v\) from any block leaves a clique of order at least four. Since \(M\le6\) there can only be one such four-clique and every block consists of it and \(z,v\). Then \(M=6=e-1\) contradicts \eqref{eq:equality}. For \(e=8,9\), a subcubic graph with that many edges has at most two three-covers. A member missing the cofacial pair \(z,v\) must consist of \(x\) or \(y\) together with a three-cover of \(G\). A member including both would require a two-cover. There are at most four such members and their triple degrees are at most two. The restricted defect lemma at \(z,v\) excludes them. Thus no hitting pair of \(K\) belongs to two heavy triples, since their two third points would be common to all defects.
+\item If \(\tau(T)=2\), its defects have precisely one common point, so \(e\ge8\). The bound \(e\le15\) suffices here. Appendix~\ref{app:sharper} gives the sharper \(e\le12\). If \(e\ge16\), fix a two-cover \(i,j\). It is unique, since two incident covering pairs account for at most \(9+3\) triples and two disjoint ones for at most \(4\cdot3\). The graph of pairs completing \(i\) in triples missing \(j\) is subcubic and has at least \(e-9\ge7\) edges. It has no two-cover and at most three three-covers. Every three-transversal of \(T\) avoiding \(i\) must cover that graph. A member missing \(z,i\) must use exactly one of \(x,y\), since the sole admissible exterior pair for a member through both is \(ij\). Its tail is one of those at most three transversals. The cofacial pair \(z,i\) therefore has at most six defects, with every triple in at most three of them. This contradicts Lemma~\ref{lem:cap3}.
+
+  Let \(h\) be the number of two-covers of \(T\). The graph of ambient pairs in the link of \(P\) after deleting \(z\) has at most \(e-1+h\) edges by \eqref{eq:Me}. Every selected such pair covers \(T\). For \(8\le e\le15\), the \((3,9)\) counts in Theorem~\ref{th:rows} give \(e-1+h\le15\). Every vertex of this graph belongs to a five-clique. With \(n=7,8,9\) vertices, a fixed five-clique and the remaining vertices of degree at least four give at least \(10+4(n-5)-\binom{n-5}2\ge17\) edges. For \(n\ge10\) minimum degree four gives at least twenty. Thus there are at most six vertices outside \(z\) in the pair link, and the selected degree of \(C\) is at most six. Every pair \(U- P\) from a heavy triple \(U\) not containing \(z\) covers \(T\), since such a triple contains just one point of \(P\).
+\item If \(\tau(T)=3\), all heavy triples contain \(z\). A heavy triple through just \(x\) or just \(y\) relative to \(C\) would supply a two-cover of \(T\). A heavy triple through both with a different third point would supply a one-cover. All heavy triples meet \(P\).
+
+\end{enumerate}
+
+For the graph count, a graph without a three-cover supplies no candidates. Otherwise label a covering three-set and list the graph induced on it. Every other nonisolated vertex is specified by a nonempty neighbourhood on those three labels. Enumerate the multiplicity of each of the seven neighbourhoods while respecting maximum degree three. Graphs with at least seven edges have no two-cover, hence every three-cover is on the listed support. More explicitly, for an internal edge set \(B\subseteq\binom{[3]}2\), run through the nonnegative multiplicities \(m_S\) of the seven nonempty subsets \(S\subseteq[3]\), subject to
+\[
+ \deg_B(i)+\sum_{S\ni i}m_S\le3,\qquad |B|+\sum_S |S|m_S\in\{7,8,9\}.
+\]
+Reconstruct the graph and count the triples meeting every edge. At seven, eight and nine edges there are \(231,135,39\) such descriptions and their maxima are three, two and two, respectively. Graphs with ten or more edges have no three-cover.
+\subsection{A common vertex}
+If all heavy triples contain \(w\), remove \(w\) to form their graph. This graph is a matching because two adjacent edges would give a hitting pair \(w,v\) in two heavy triples, just excluded. A selected member missing \(w\) covers this matching, whose size is therefore at most four. The case of one heavy triple follows from Theorem~\ref{th:rows}. Otherwise for each matching edge \(uv\) use the pair \(w,u\) in heavy triple \(wuv\). Another matching edge, disjoint from \(uv\), gives a two-cover of the opposite tails. Their covering number must be two, so the selected degree of each heavy triple is at most six.
+
+\smallskip\noindent\emph{Thinning.} Removing a selected member through a currently heavy triple preserves all failures of covers of size at most two. If the proposed cover misses that member, it misses its heavy triple, and the four remaining distinct extensions cannot all be met by the proposed cover. Thus thinning does not lower a covering number of three. It cannot increase it, and it cannot create new heavy triples. In the matching case at most eight deletions bring all triple degrees down to four. Now Theorem~\ref{th:rows} gives \(N\le63+8=71\), a contradiction.
+\subsection{The fourteen spanned systems}
+It remains to consider \(\tau(K)=2\) with a spanning pair. For any spanning pair its opposite row must have covering number two, since the other possibilities have been excluded or would give a common vertex. Hence every spanning triple has selected degree at most six, and every spanning pair occurs only once. For each spanning pair \(P\) with third label \(z\), let \(L\) consist of the pairs \(U-P\) over heavy triples missing \(z\). It is nonempty because \(K\) has no common point. The opposite singleton row consists of three-covers of this graph. If its minimal covers of sizes one, two and three number \(n_1,n_2,n_3\), the row has at most \(9n_1+3n_2+n_3\) members by its degree bounds. Consequently each spanning pair gives the necessary test
+\begin{equation}\label{eq:filter}
+                         9n_1+3n_2+n_3\ge8.
+\end{equation}
+A row may use points outside the heavy triples. Its degree bounds already account for all extensions of any minimal cover.
+
+To see completeness on arbitrary ground sets, normalize a spanning pair as \(0,1\). Its unique heavy triple uses one additional label. The other heavy triples give two nonempty cross-intersecting graphs on exterior labels, by stripping their respective centres. Both have maximum degree at most four. If one graph consists of the single edge \(ab\), the other consists of optional edge \(ab\), common neighbours of its endpoints, and private neighbours at each endpoint. Enumerate those multiplicities up to degree four. If one is a star with two to four leaves, the other is a star at the same centre, with a possible additional edge between the leaves when there are exactly two. If neither graph is a star and one contains two disjoint edges, all edges on the opposite side must cross those edges. The opposite side has a matching of size two as well (it is a nonstar in a four-cycle), and both graphs live on the same four labels. If neither has such a matching both are triangles on the same three points.
+
+In each case reinsert the third point of the heavy triple through \(0,1\), using every old label in turn and one fresh label. Check all pair multiplicities, two-covers and the displayed row test before taking the lexicographically least sorted list of triples over all permutations of their support. An independent enumeration on seven fixed labels fixes \(P=01,C=012\), loops through each nonempty graph on the other five labels, and then through each nonempty subgraph of the edges meeting all its edges. The \(4{,}165\) ordered graph pairs give exactly the rooted labelled copies of the surviving representatives. The support bound obtained from this enumeration concerns the heavy triples. The selected four-sets may extend beyond that support.
+
+Table~\ref{tab:kernels} gives each surviving isomorphism class. A string \(ijk\) denotes the triple \(\{i,j,k\}\). We list the number \(k\) of heavy triples, the number \(v\) of vertices in their union, the number \(h\) of their covering pairs, and the number \(s\) of spanning triples. Write \(d=\lfloor\Delta/7\rfloor\).
+\begin{table}[htbp]
+\centering\small
+\caption{The spanned heavy-triple systems and their bounds on \(N\).}\label{tab:kernels}
+\begin{tabular}{@{}rrrrll@{}}
+\toprule
+\(k\)&\(v\)&\(h\)&\(s\)&Heavy triples&Bound or reduction\\
+\midrule
+3&5&7&3&\texttt{012 013 234}&\(69\)\\
+3&6&6&3&\texttt{012 034 135}&\(69\)\\
+4&5&6&3&\texttt{012 013 014 234}&\(65+d\)\\
+4&6&4&3&\texttt{012 013 045 234}&\(65+d\)\\
+4&7&3&3&\texttt{012 034 056 135}&\(65+d\)\\
+5&5&5&5&\texttt{012 013 024 134 234}&\(60\)\\
+5&6&2&1&\texttt{012 013 024 145 235}&\(24+4d\)\\
+5&6&2&2&\texttt{012 013 045 145 234}&\(30+3d\)\\
+5&6&3&3&\texttt{012 013 024 134 235}&\(40+2d\)\\
+6&6&1&1&\texttt{012 013 024 035 145 234}&Lemma~\ref{lem:active}\\
+6&6&2&2&\texttt{012 013 014 025 135 234}&\(28+4d\)\\
+7&6&1&1&\texttt{012 013 014 025 035 145 234}&Lemma~\ref{lem:active}\\
+7&6&1&1&\texttt{012 013 023 045 124 134 234}&Lemma~\ref{lem:active}\\
+7&6&1&1&\texttt{012 013 024 035 125 134 234}&Lemma~\ref{lem:active}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For \(k=3\) all heavy triples have degree at most six, so thinning costs at most six and gives \(N\le69\). For \(k=4\) thin the three spanning triples at cost at most six, leaving the fourth triple \(C'\) as the only possible exception. It continues to cover the family, whose covering number remains three. Theorem~\ref{th:rows} gives
+\[
+               N\le 6+59+d_{\mathcal A}(C')\le65+\lfloor\Delta/7\rfloor
+                    \le \Delta\qquad (\Delta\ge75).
+\]
+The triple-star incidence bound used here applies at any triple by successive link incidences \(3/7\) and \(2/6\). If the family is already light after thinning, the same inequality holds.
+
+For \(k\ge5\) the table puts \(K\) on a six-set \(W\), padding by a label if necessary. Every selected set meets \(W\) at least twice, and a two-trace must be a two-cover of \(K\). When \(h=1\), Lemma~\ref{lem:active} applies, since every two-trace is a covering pair and at most one can occur.
+
+Finally suppose \(k\ge5\) and \(h\ge2\). Each light triple on \(W\) has at most two exterior selected extensions. If cofacial, it has a selected disjoint witness by maximality, which uses at least two points of \(W\), leaving room for at most two exterior tips. The graph of exterior tails of an exact two-trace also has maximum degree at most two. Append an exterior vertex to that two-trace and use the same disjoint-witness argument, since all heavy triples are inside \(W\). A selected set missing the two-trace covers the graph with its at most two exterior points. Thus each two-trace row has at most four members.
+
+Count first all selected members containing heavy triples, using their full selected degrees as an upper bound. The six labels yield ten complementary pairs of triples. A heavy line excludes its complementary trace, and all its own extensions have been counted. The other \(10-k\) complementary pairs contribute at most two exterior extensions per pair, since if both sides occur, they each have the same unique exterior point. A four-set in \(W\) containing no heavy triple is the complement of a two-cover of \(K\), and each active two-trace excludes its own complement. If \(m\le h\) two-traces are active, the remaining light contribution is bounded by \(2(10-k)+h-m+4m\). Hence
+\[
+               N\le 6s+(k-s)\lfloor\Delta/7\rfloor+2(10-k)+4h .
+\]
+For the five table rows with \(k\ge5,h\ge2\) this is at most \(\Delta\) for every \(\Delta\ge75\). At \(\Delta=75,\ldots,81\) the maxima over the five classes are \(68,68,72,72,72,72,72\). An increase of seven in \(\Delta\) raises each upper bound by at most four. This eliminates every surviving configuration and proves the weak uniform endpoint.
+
+\section{Equality and rank weights}\label{sec:finish}
+\begin{proof}[Completion of the uniform assertion of Theorem~\ref{th:main}]
+The reduction \eqref{eq:range} and Sections~\ref{sec:boards} and~\ref{sec:kernel} exclude a strict violation at eight, and therefore at every larger minimum facet size. To characterize ties, return to the original host with \(\mu\ge9\). Suppose a noncentred selection satisfies \(N\ge\Delta\). Covering number two is excluded by Lemma~\ref{lem:cross}. At covering number four, Theorem~\ref{th:m4} gives \(N\le64\). Choose one nine-vertex host through each selected member. If they all coincide, strict simplex Erd\H{o}s--Ko--Rado gives \(N<56\le\Delta\). Otherwise two distinct hosts meet and give a star of size at least \(2\binom83-\binom73=77\).
+
+It remains to treat \(\tau(\A)=3\). By Lemma~\ref{lem:host9}, we can assume \(N,\Delta\ge111\). If \(\K\) is empty then Theorem~\ref{th:rows} gives \(N\le63\). If \(\tau(\K)=3\) or it has a two-cover but no spanning pair, Lemmas~\ref{lem:boards} and~\ref{lem:exceptions} give strictness. In every other case some heavy triple contains a pair hitting all heavy triples. This includes a common heavy vertex by adjoining one more point of any heavy triple. Lemma~\ref{lem:spanned9}, proved in Appendix~\ref{app:nine}, then forces \(\Delta\le110\). Thus every uniform maximum at \(\mu\ge9\) has a common vertex, and cardinality forces it to be the full star there.
+\end{proof}
+
+\begin{proof}[Proof of the weighted assertion of Theorem~\ref{th:main}]
+Let \(\I\) be a maximum-weight selection, and write \(\Delta_\lambda\) for the largest ambient star weight. Each selected member covers \(\I\). If \(\tau(\I)=4\), only four-sets occur. Any centre attaining \(\Delta_4\) dominates this contribution and has a positive contribution on each admitted lower rank. A one-cover puts \(\I\) in a star, and positivity fills the entire star at a maximum.
+
+Suppose \(\tau(\I)=3\). No singletons or pairs are selected. Let \(T\) be the selected triples. For any pair \(u,v\), a selected member missing both has at most four points, so at most four triples of \(T\) contain the pair. If all triples contain \(u\), a selected member missing \(u\) gives \(|T|\le4\cdot4=16\). If \(\tau(T)=2\), choose a cover \(u,v\). At most four triples contain both. A triple through \(v\) alone has two other points that meet all the tails through \(u\) alone, so the latter row has size at most eight. Reversing \(u,v\) gives \(|T|\le4+8+8=20\). If \(\tau(T)=3\), the support argument in Lemma~\ref{lem:boards} puts \(T\) on seven points, where ordinary simplex Erd\H{o}s--Ko--Rado gives \(|T|\le15\). The empty \(T\) also satisfies \(|T|\le20\).
+
+Every vertex of the host belongs to at least \(\binom72=21\) ambient triples. A vertex maximizing the fourth-level star therefore strictly dominates \(|T|\) on rank three and dominates the selected four-sets by part (i). It also has positive capacity on ranks one and two. This proves strict inequality on the weighted sum whenever a lower positive rank is admitted.
+
+Finally suppose \(\tau(\I)=2\), with minimum cover \(x,y\). The two exclusive rows are nonempty. Write \(A,B\) for their ambient weights and \(p,q\) for their selected fractions. Delete the exclusive centre from each face. The resulting tail hosts have minimum facet size at least six. For each pair of tail ranks \(a,b\le3\), Lemma~\ref{lem:cross} bounds the sum of the two rank densities by one. A zero-rank tail has selected density zero because the opposite row is nonempty. All individual selected densities are less than one, since a fixed opposite selected tail of size at most three leaves a disjoint face of the given rank in any six-point host.
+
+Whenever \(a+b<6\), the sum is strictly less than one. For positive ranks and positive selections this follows from the strict clause of Lemma~\ref{lem:cross} with \(m=a+b\), and a zero density is covered by the preceding observation. Average the pair inequalities with the product of the two distributions of ambient rank weight. At least one strict pair has positive product mass because one of the admitted levels is smaller than four and both exclusive hosts contain all its tail ranks. Thus \(p+q<1\). Adding the common sector of ambient weight \(d\) gives a selected weight at most \(d+Ap+Bq<d+\max(A,B)\le\Delta_\lambda\). Consequently all maxima are full maximum-weight stars.
+\end{proof}
+
+\paragraph{Finite calculations.}
+The row estimates and the proof of \(m(4)\le64\) are counting arguments on arbitrary finite ground sets. The trace bounds in Lemma~\ref{lem:boards} use exact rational duals for \(26\) six-label cases, \(1{,}208\) seven-label cases, and \(33\) cases with disjoint triple traces. The independent-set recurrence checks orbit coverage. The unspanned classification filters these orbits. The spanned classification generates all permitted pairs of graphs on an unrestricted ground and compares the survivors with a separate labelled enumeration. The accompanying programs also check the small host, row and defect counts used in the proofs. All tests use integers or rational numbers.
+
+\appendix
+\section{The cap of four for defects at a pair}\label{app:defects}
+\begin{proof}[Proof of Proposition~\ref{prop:absorb}]
+Assume \(N>\Delta\), truncate to eight as in Section~\ref{sec:pairs}, and fill the pair sector. We use \eqref{eq:Me} and, if \(M=e-1\), \eqref{eq:equality}. Lemma~\ref{lem:host8} gives \(N\ge76\).
+In a block \(U\), each defect \(D\) forbids every pair of \(U\setminus D\). If \(D\subseteq U\), it forbids its distinct complementary pair. If its trace has size three, it forbids a triangle. A trace of size at most two forbids at least six pairs. Consequently \(M\ge e\) for \(1\le e\le3\).
+
+For \(e=4\), a strict violation would have \(M\le3\). Some defect is noninternal in a fixed block, and gives a triangle. As this uses the entire missing budget, every defect contains the complementary triple \(Q\) of that block. An internal defect outside this pencil would have its complementary pair outside the triangle. The four defects are \(Q+p\) with four distinct petals. Every ambient pair disjoint from \(Q\) is missing, since its two points cannot include all four petals. Any block omitting a point of \(Q\) thus gives at least six missing pairs. Two different blocks containing \(Q\) give distinct triangles and at least five missing pairs. This forces one block and \(M=3=e-1\). The equality description would give \(d_x=20+15=35<75\).
+
+For \(e=5\) assume the triple cap. If \(M\le4\), some defect is noninternal in each block. Distinct three-traces forbid distinct triangles whose union has at least five edges. There is therefore one such trace \(Q\). At most one internal defect avoids containing \(Q\), since each such defect forbids its own pair outside the triangle. Exactly four share \(Q\), by the cap. The argument using the four petals forces a single block when \(M\le4\), and the one exception forces \(M\ge4\). Again the equality description contradicts \(d_x\ge75\).
+
+For \(e=6\) the same counting with \(M\le4\) would put at least five defects through one triple. Hence a strict violation requires \(M=5=e-1\). Let \(J\) be the graph of the five missing pairs. Each block has a noninternal defect and hence contains a triangle of \(J\). There are at most two such triangles globally. If two exist, they share an edge and their four vertices support all five edges of \(J\).
+
+A block containing a single triangle \(D\) of \(J\) has at least four defects containing \(Q=U\setminus D\), since the two remaining missing pairs pay for at most two internal exceptions. At most one triple globally can be contained in four of these six defects, since two sets of four indices overlap on at least two indices, whereas two distinct triples belong jointly to at most one four-set. Therefore there are at most two single-triangle blocks. A block containing both triangles consists of their four supporting points and two further labels. Both further labels must belong to every defect, since omitting one would require containing its five partners in the block. The common intersection has size at most two by the triple cap, so there is at most one such double-triangle block. With at most two blocks, \(d_x\le2(20+15)=70\). If all three blocks occur, the two common labels from the double-triangle block belong to \(Q\) (four distinct defects containing \(Q\) cannot have any further common label). The two single-triangle blocks are \(Q\cup D_1,Q\cup D_2\), and the double block lies in their union. Their entire support has seven points, giving \(d_x\le\binom72+\binom73=56\). Both upper bounds exclude \(d_x\ge75\).
+
+If the pair hits all heavy triples and lies in three of them, every defect must contain the three distinct third points of those triples. Its off-pair multiplicity is at most four because these three points avoid the hitting pair. The \(e\le4\) case applies.
+
+\smallskip\noindent\emph{Seven defects.}
+Let \(I=\bigcap E\), so \(|I|\le2\), and let \(J\) be the graph of the forced missing pairs in the pair link. All its edges avoid \(I\). Every vertex of a block \(U\) outside \(I\) has positive degree in \(J[U]\). A defect missing the vertex cannot contain all five of its partners.
+As in the six-defect count, \(M\le4\) would yield a triple common to all but at most one defect. Suppose first that \(M=6\). The equality description applies. Every block contains a missing triangle, since seven internal defects alone would supply seven missing pairs. A block with just one missing triangle has only three-point noninternal traces, all complementary to that triangle. If there is only one triangle globally, each block has at least four defects through its complementary triple, since only three further missing edges can pay for internal exceptions. There are at most two such triples in all. Three sets of four defect indices, pairwise meeting in at most one, would use at least \(12-3=9\) indices. Thus there are at most two blocks. If \(J\) has at least two triangles, it has at most six nonisolated vertices. Indeed disjoint triangles use all six edges, triangles sharing one vertex use all six, and triangles sharing an edge leave at most one further edge. There are thus at most seven pair-link vertices unless \(|I|=2\) and \(J\) has exactly six nonisolated vertices. These first alternatives all give \(d_x\le70\).
+
+In the last alternative \(J\) consists either of two disjoint triangles or of a diamond (two triangles sharing an edge) and a disjoint edge. No block can contain only one triangle \(D\). Indeed exactly four defects would then contain the complementary triple \(Q\) (at least four by counting, at most four by the cap). Their common pair \(I\) is contained in \(Q\). The other three defects must be internal and must omit the third point \(v\) of \(Q\), so their pairs after deleting \(I\) are exactly the three pairs of \(D\). Their complementary missing edges join \(v\) to each point of \(D\), producing further triangles. Hence every block contains both triangles. For disjoint triangles this would force the block to omit \(I\). Then each defect has trace of size at most two and forces a missing four-clique, absent in \(J\). For a diamond with disjoint edge, every block contains the four diamond points. If it contains either endpoint of the disjoint edge it needs both, by positive induced degree, again omitting \(I\). The only possible block is therefore the diamond together with \(I\). This too gives \(d_x<75\).
+
+It remains to treat \(M=5\). There cannot be a single-triangle block, since at least five defects would contain its complementary triple. Hence \(J\) is a diamond on four points \(D\) and there is a unique block \(U=D\cup I\), where \(I=\{i,j\}\) consists of the two further points that every defect must contain. Write the seven defects as \(I+g\), where the seven distinct pairs \(g\) form a graph \(G\) of maximum degree four by the triple cap. The sole nonmissing pair \(ab\) on \(D\) hits all edges of \(G\). Both \(a,b\) have degree at least three and one, say \(a\), has degree four. Thus \(ab\) is the only two-cover, every three-cover contains \(a\), and at most one three-cover avoids \(b\). Such a cover must contain every neighbour of \(b\). The selected pair sector has size ten. Write \(A,B\) for the two exclusive row sizes, \(L_x,L_y\) for their capacities, and \(L=\max(L_x,L_y)\). Strict violation entails
+\[
+ A+B=N-17\ge59,\qquad 0\le L-A-B\le1.
+\]
+
+The only possible six-point facet of either exclusive host is \(U\). All other facets have seven points. In a seven-facet \(F\), any \(v\in F\setminus U\) lies in a missing triple on that side. Take a selected member missing the side's centre and \(v\), by covering number at least three. Its size is at most four, leaving at least two points of \(F\setminus\{v\}\) to complete the missing triple. Also, if \(w\in F\setminus I\) is distinct from \(v\), one can find a missing triple containing both \(v,w\), since the pair \(vw\) differs from \(ab\), so some graph edge of \(G\) avoids it, and the corresponding defect misses both. One further facet point avoids this defect. The two exclusive rows are nonempty. Otherwise the nonempty one has capacity at least 59 and a seven-facet. It misses a triple outside \(U\) as above and the triple \(D\setminus\{a\}\) inside \(U\), since any three-cover of \(G\) needs \(a\). These two distinct omissions contradict the slack of at most one. If either host lacks a seven-facet its capacity is \(20\), and the inequality \(A/L_x+B/L_y\le1\) with slack at most one forces its positive row size to be at most \(20/(59-20)<1\). Thus both hosts have seven-facets.
+
+Independently delete one unselected triple outside \(U\) on each side by forbidding that triple and its supersets. This removes exactly one ambient triple and keeps minimum facet size at least six because each affected seven-facet is replaced by six-subsets, and \(U\) survives. Neither row size changes. The weak cross inequality now forces \(A+B=L-1\), and both modified capacities equal \(L-1\). Indeed each is at most this number, both selected rows are positive, and a strictly smaller capacity would make the sum of densities exceed one. Thus both original capacities equal \(L\ge59\), and the modified densities sum to one. By strictness neither host can retain a seven-face. Because the two deletions were arbitrary, each removable missing triple outside \(U\) belongs to every original seven-facet on its side. Consequently any two original seven-facets on that side agree outside \(I\). Indeed every point of one outside \(U\) lies in such a missing triple, and every other point \(w\) of that facet outside \(I\) belongs to such a triple together with a point outside \(U\).
+
+A side of capacity above \(55\) has at least two seven-facets, since one would give at most \(35+20\) triples. Two distinct seven-facets with the same part outside \(I\) must each contain precisely one of \(i,j\). It therefore has precisely the facets \(S+i, S+j\) of size seven, for the same exterior six-set \(S\) disjoint from \(I\). Put \(h=|S\cap D|\). Its original capacity and its original degree at each of \(i,j\) are
+\[
+ L_* =70-\binom h3-2\binom h2,\qquad d_i=d_j=25-\binom h2.
+\]
+Since \(h\le4\) and \(L_*>55\), we have \(h\le3\). In this side's modified host neither \(i\) nor \(j\) has ambient incidence \(1/2\). For each of them there is a six-face omitting it, left over from the seven-facet through the other point. For such a six-face the strict clause after \eqref{eq:incidence} applies with \(a=3,m=6\).
+
+Equality of the two modified cross densities implies that any label with strictly positive selection bias on either side has ambient incidence \(1/2\) on both sides. Indeed the inductive proof can use any such label, and equality in \(\phi\le1-\theta\) at equal ranks requires \(\theta=\phi=1/2\). Hence on the side of capacity \(L_*>55\), neither \(i\) nor \(j\) has positive bias. The sum of its two selected incidence probabilities at those points is at most
+\[
+ \frac{50-2\binom h2}{L_*-1}\le\frac34\qquad (0\le h\le3).
+\]
+Thus at least one quarter of its row avoids \(I\). Every such tail is a three-cover of \(G\) on \(S\) or on \(D\). At most four triples of \(S\) and two of \(D\) contain \(ab\). At most one further cover avoids \(b\). This side has row size at most \(4(4+2+1)=28\).
+
+Both original capacities equal \(L\ge59\). Applying this bound on each side gives \(A+B\le56\), a contradiction.
+\end{proof}
+
+\section{The size of a two-covered opposite row}\label{app:sharper}
+In the setting of Section~\ref{sec:kernel}, suppose that the row \(T\) opposite a spanning pair \(xy\) in \(C=xyz\) has covering number two. We show that \(8\le |T|\le12\). The lower bound and the degree caps three and nine were proved in that section.
+Assume \(e=|T|\ge13\). The two-cover \(ij\) of \(T\) is unique, since two intersecting covers account for at most \(9+3\) triples and two disjoint covers for at most \(4(3)\). Let \(G_i\) be the graph of pairs through \(i\) with \(j\) absent, define \(G_j\) symmetrically, and let \(d\le3\) count the distinct petals of triples through both. Each graph is subcubic. Every member avoiding \(z,i\) is \(x+Q\) or \(y+Q\) for a triple transversal \(Q\) of \(T\) missing \(i\), since a member through both \(x,y\) but not \(z\) requires the unique pair \(ij\). If there are at most three possibilities for \(Q\), these at most six members have triple degree at most three. Pair \(zi\) is cofacial (a minimum cover uses both points of \(ij\)). Proposition~\ref{prop:absorb} gives the contradiction. We may interchange \(i,j\) before using this argument.
+
+Every subcubic graph of at least seven edges has at most three three-covers. It suffices to inspect a seven-edge subgraph, which cannot have a two-cover, so all its three-covers are on its support. Fix one three-cover, enumerate edges internal to it, and list outside vertices by their seven possible nonempty neighbourhoods in it. The calculation in Section~\ref{sec:kernel} gives \(231\) descriptions with seven edges and maximum degree three, each with at most three three-covers.
+
+If either graph has at least seven edges, its three-covers give the required bound, since any transversal missing that graph's centre must meet the graph. Hence both graphs have at most six edges. The larger one has at least five and has at most one two-cover because two disjoint covering pairs permit only four edges, and two incident covering pairs permit at most \(3+1\) edges. The transversals missing its centre and containing the opposite label give at most one possibility. When \(d=3\), a transversal missing both centres must equal the three petals. When \(d=2\), it contains the two petals plus one of at most two points from an edge of \(G_i\cup G_j\) missing both petals. Such an edge exists by uniqueness of \(ij\). These cases give at most three possibilities in total.
+
+When \(d=1\), both graphs have exactly six edges. Let \(p\) be the petal and let \(L\) be the union of their edges avoiding \(p\). It has at least three edges because each graph is subcubic, and has no point common to all edges since such a point together with \(p\) would two-cover \(T\). A transversal missing both centres consists of \(p\) and a two-cover of \(L\). If \(L\) has at least four edges, there are at most two two-covers. Indeed two disjoint covers restrict the graph to a four-cycle, requiring all four edges. If the covers pairwise intersect, three would form a triangle (allowing at most three edges), or would force every edge to contain the centre of a three-leaf star. If \(|L|=3\), there are at most three two-covers. For a matching of three there are none, and for a disjoint pair of edges the third, distinct edge prevents at least one of the four cross choices. A three-edge intersecting graph without a common point is a triangle. In this last case each \(G_i\) contains all of \(L\) and has degree three at \(p\). It has no two-cover, which would require \(p\) and a one-cover of \(L\). The total remains at most three. Finally \(d=0\) contradicts \(e\ge13\) when both graphs have at most six edges. This proves the claimed upper bound.
+
+\section{A spanning pair above eight}\label{app:nine}
+\begin{lemma}\label{lem:spanned9}
+Let $\mu\ge9$ and $\tau(\A)=3$ on the fourth level. Suppose a heavy triple $C=\{x,y,z\}$ contains a pair $x,y$ hitting all heavy triples. If $|\A|\ge\Delta$, then $\Delta\le110$.
+\end{lemma}
+\begin{proof}
+For a minimum three-cover, its \(i\)-only row consists of the selected members meeting the cover exactly at \(i\). Suppose \(|\mathcal A|\ge\Delta\) and \(\Delta\ge111\). We first show that every singleton row of every minimum three-cover has at least 15 members. This observation permits us to use the given pair \(x,y\) without requiring its opposite row to be smallest.
+
+For an arbitrary minimum cover, choose its smallest singleton row, of size \(e_0\), and take the opposite pair \(x',y'\). For any pair let \(a,b\), ordered \(a\ge b\), count selected sets containing precisely one prescribed label, let \(e\) count those avoiding the pair, let \(d_{xy}\) count ambient sets containing both, and let \(M\) count the missing ambient sets containing both. Then
+\[
+ t=e-M,\qquad D=a+b+t=|\mathcal A|-d_{xy}.
+\]
+Both ambient exclusive capacities are at most \(D\), since their full stars have size at most \(\Delta\le|\mathcal A|\). On removing the specified label from each exclusive row we get two cross-intersecting families of triples. Their hosts have minimum facet size at least \(m=7\) for a pair in a common facet or \(m=8\) for a nonface. Lemma~\ref{lem:cross}, with \(h=3/m,\ (1-h)^\alpha=h\), gives
+\begin{equation}\label{eq:powerrow}
+ \frac bD\le\left(\frac{b+t}{D}\right)^\alpha,\qquad (m/3-2)b\le t.
+\end{equation}
+Write \(p,q\) for the two exclusive densities. Since \((1-h)^\alpha=h\), the smaller density is at most \(h\). Applying the cross inequality in the reverse direction and bounding the convex function \((1-s)^\alpha\) by its chord on \([0,h]\) gives \(p+q+(m/3-2)\min(p,q)\le1\). Replace both denominators by \(D\) to get \eqref{eq:powerrow}. Both exclusive rows are nonempty for a minimum cover, hence \(t>0\).
+
+For \(m=7\), the exponent \(3/2\) is also admissible because \(63<64\). If \(b\ge t\), \eqref{eq:powerrow} gives \(1\le s=b/t\le3\) and
+\[
+ D\le t(s+1)^3/s^2\le8t .
+\]
+The last inequality follows from \(8s^2-(s+1)^3=(s-1)(4s+1-s^2)\ge0\). For \(m=8,\ b\ge t\), the exact exponent satisfies \(\alpha>2\). Then \(D/t\le((s+1)^\alpha/s)^{1/(\alpha-1)}\), increasing for \(1\le s\le3/2\). Its value at \(3/2\) is four, using \((5/8)^\alpha=3/8\).
+
+For the pair opposite the smallest row, \(b\ge e_0\ge t\). If this pair is a nonface, \(\Delta\le4e_0\). If it is cofacial, one has \(M\ge6\). To see this, choose nine points in a facet through the pair. Let \(P\) be the other seven points. A member of the opposite row with at most three points in \(P\) misses six pairs there. If every such member lies inside \(P\), they are the opposite cover vertex together with distinct triples on six points. Each triple misses three pairs, and each pair is missed by at most four triples. Thus \(M\ge3e_0/4\), contradicting \(M\le e_0-b/3\le2e_0/3\) from \eqref{eq:powerrow}. This proves the claim. The ambient incidence bound is \(d_{x'y'}\le3\Delta/8\), since a uniform three-face of a vertex link has incidence at any one other label at most \(3/8\), by exchanging that label with at least five unused labels in a containing facet. Thus
+\[
+ \Delta\le8(e_0-6)+3\Delta/8,\qquad e_0\ge6+5\Delta/64.
+\]
+Both cases imply \(e_0\ge15\) when \(\Delta\ge111\).
+
+\smallskip\noindent\emph{The tails opposite the prescribed heavy pair.}\enspace
+Return to the heavy triple \(C=\{x,y,z\}\). Let \(T\) be the family of triples obtained by deleting \(z\) from the selected sets avoiding \(x,y\). Put \(e=|T|\). All triples lie outside \(C\). Both other singleton rows supply distinct three-element transversals of \(T\) after their cover labels are removed. Hence \(e\ge15\), \(1\le\tau(T)\le3\), and \(T\) has at least 15 distinct three-element transversals.
+
+Every exterior pair has degree at most four in \(T\), since otherwise its union with \(z\) would be a heavy triple missed by \(x,y\). Every exterior vertex \(v\) has degree at most 12 in \(T\). Choose a selected set missing \(z,v\), which exists because \(\tau(\mathcal A)=3\). It meets \(C\) at \(x\) or \(y\), hence supplies at most three exterior labels to meet each tail containing \(v\). Sum the three pair-degree bounds. In particular \(\tau(T)=1\) contradicts \(e\ge15\).
+
+Let \(c\) count the two-element transversals of \(T\) on the exterior ground. From now on \(\tau(T)\ge2\), so every two-transversal lies on its support. A selected four-face containing \(x,y\) either also contains \(z\) or its two remaining labels must be such a transversal. Taking nine vertices in a facet through \(x,y,z\) provides fifteen pairs on the six remaining vertices. Each pair that fails to cover \(T\) supplies a missing four-face through \(x,y\). Hence
+\begin{equation}\label{eq:ninepair}
+ M\ge15-c,\qquad d_{xy}\le M+d_{xyz}+c,\qquad d_{xyz}\le3\Delta/28.
+\end{equation}
+For the last inequality apply the same incidence estimate in successive links, with fractions \(3/8\) and \(2/7\).
+
+Every singleton row is at least 15, so the exclusive count \(b\) for \(x,y\) is at least 15. Whenever \(t=e-M\le15\), the cofacial bound \(D\le8t\) and \eqref{eq:ninepair} give
+\begin{equation}\label{eq:ninebudget}
+ \frac{25}{28}\Delta \le 8e-7M+c .
+\end{equation}
+
+\smallskip\noindent\emph{When the opposite tails have a two-cover.}\enspace
+If \(\tau(T)=2\), then \(e\le24\) by the vertex-degree bound. We first show \(c\le3\) for \(e\ge15\). If two covers \(P,Q\) are disjoint pairs, every triple in \(T\) contains one of the four cross pairs. Each cross pair has degree at least \(e-12\ge3\), since the other three cover at most 12 tails. Every two-transversal must hit each cross pair, because otherwise its two points would have to meet at least three distinct singleton petals. The two-covers of the resulting \(K_{2,2}\) are precisely \(P,Q\). Otherwise the two-cover pairs are pairwise intersecting. They form a star or a triangle. In the star case a tail avoiding its center contains every mate, proving \(c\le3\).
+
+For \(e\ge17\) there is exactly one two-cover. Disjoint covers would give \(e\le16\) by the four cross pairs. A triangle of covers forces every tail to contain two triangle labels, giving \(e\le12\). Two covers \(ab,ac\) imply \(e\le12+4=16\), by counting tails through \(a\) and tails through \(bc\).
+
+For \(e=15,16\) we now have \(M\ge12\) and the right side of \eqref{eq:ninebudget} is at most \(128-84+3=47\). For \(17\le e\le24\) we have \(c=1,\ M\ge14\), and that right side is at most \(192-98+1=95\). In both uses \(t\le10\). Both bounds contradict \(\Delta\ge111\).
+
+\smallskip\noindent\emph{When the opposite tails require a three-cover.}\enspace
+Let \(Q\) be the family of all three-element transversals of \(T\). Each triple in \(Q\) is on the support of \(T\), because \(\tau(T)=3\). We have \(|Q|\ge15\). Every pair has degree at most three in \(Q\) because a tail avoiding that pair must meet all the distinct third points of triples through that pair. Each vertex \(v\) has degree at most nine in \(Q\). To see this, choose a tail avoiding \(v\) and sum its three pair bounds. Thus \(2\le\tau(Q)\le3\), the upper bound following since every member of \(T\) hits \(Q\).
+
+Suppose \(\tau(Q)=2\), and let \(i,j\) be a covering pair. Let \(E_i\) be the simple graph whose edges are the two exterior labels in triples through \(i\) but missing \(j\). Define \(E_j\) by reversing the roles. Each has at least \(15-9=6\) edges and maximum degree at most three. At least one triple of \(T\) avoids \(i,j\). The triples of \(T\) avoiding this pair are three-covers of \(E_i\cup E_j\). If, for example, \(|E_j|\ge7\), two labels cannot cover \(E_j\). It follows that every tail meeting \(i\) or \(j\) must contain \(j\), so there are at most 12 of these tails. The union graph has covering number exactly three. Its number of three-covers is at most \(2^3=8\), by branching on the ends of an edge missed by the current prefix until depth three. Thus \(e\le20\). The same conclusion holds upon interchanging \(i,j\). If both graphs have six edges, \(|Q|\ge15\) requires at least three different triples through \(ij\), and the pair-degree bound permits exactly three. A tail avoiding \(i,j\) must consist of their three different third labels. There is at most one, giving \(e\le12+12+1=25\).
+
+Suppose \(\tau(Q)=3\). We use the following elementary fact. A family of triples with transversal number at least two has at most nine two-transversals. Equality is possible only if it consists of exactly two disjoint triples. To prove it, fix one triple \(A\). For each \(p\in A\), possible second points must belong to every triple avoiding \(p\), giving at most three choices. Equality forces three choices for each \(p\), hence exactly one triple \(B_p\) avoiding \(p\), and no cover may be counted through two points of \(A\). In particular all three labels of \(B_p\) lie outside \(A\). It follows that \(B_p\) also avoids every other point of \(A\), so all the \(B_p\) coincide. All other triples contain \(A\) and equal \(A\). Conversely two disjoint triples give nine choices.
+
+For any label \(v\), the triples of \(Q\) avoiding \(v\) have transversal number at least two and number at least \(15-9=6\). The elementary fact bounds their two-transversals by eight. For any \(T\)-tail containing \(v\), its other two points form one of these transversals. Fix any triple of \(Q\) and sum this bound over its three labels. All \(T\)-tails meet it, giving \(e\le24\).
+
+In both cases \(e\le25\), \(c=0\), and \(M\ge15\). Consequently \(t\le10\), and the right side of \eqref{eq:ninebudget} is at most \(200-105=95\). This again contradicts \(\Delta\ge111\).
+\end{proof}
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\bibitem{borg}
+P. Borg, \paperlink{10.1112/jlms/jdn062}{Extremal $t$-intersecting sub-families of hereditary families}, \emph{J. Lond. Math. Soc.} (2) \textbf{79} (2009), no.~1, 167--185.
+\bibitem{ekr}
+P. Erd\H{o}s, C. Ko and R. Rado, \paperlink{10.1093/qmath/12.1.313}{Intersection theorems for systems of finite sets}, \emph{Quart. J. Math. Oxford} (2) \textbf{12} (1961), no.~1, 313--320.
+\bibitem{fw}
+P. Frankl and J. Wang, Intersecting families with covering number three II, \arx{2605.08603} (2026).
+\bibitem{fwyz}
+P. Frankl, J. Wang, Y. Yang and Y. Zhang, The maximum size of intersecting $k$-graphs with covering number $k$, \arx{2610.37315} (2026).
+\bibitem{ht}
+F. Holroyd and J. Talbot, \paperlink{10.1016/j.disc.2004.08.028}{Graphs with the Erd\H{o}s--Ko--Rado property}, \emph{Discrete Math.} \textbf{293} (2005), no.~1--3, 165--176.
+\bibitem{lfw}
+L. Lin, P. Frankl and H. Wu, On the product of cross-intersecting families with maximal covering number, \arx{2606.01817} (2026).
+\bibitem{exterior}
+Q. Peng and P. Wu, \paperlink{10.5281/zenodo.25021477}{Exterior-rank sampling, cross-intersecting hereditary families, and the Holroyd--Talbot conjecture}, preprint (2026).
+\bibitem{trace}
+Q. Peng and P. Wu, \paperlink{10.5281/zenodo.25019793}{Uniform trace inequalities and the Holroyd--Talbot conjecture for split, simplicial, and pendant graphs}, preprint (2026).
+\bibitem{prior}
+P. Wu and Q. Peng, \paperlink{10.5281/zenodo.25061465}{Intersecting levels of hereditary families below three times the rank}, preprint (2026).
+\bibitem{wu}
+Y. Wu, \href{https://wyj-math.pages.dev/papers/67251fe3-7f00-4542-85a3-03e167a1eea5}{A linear Erd\H{o}s--Ko--Rado theorem for hereditary families}, preprint (2026).
+\end{thebibliography}
+\end{document}
