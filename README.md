@@ -2,6 +2,8 @@
 
 **Qian Peng and Peiwei Wu** · December 11, 2026
 
+**Version DOI** · [10.5281/zenodo.25064788](https://doi.org/10.5281/zenodo.25064788)
+
 [Manuscript (PDF)](rank_four_borg_holroyd_talbot_endpoint.pdf) · [LaTeX source](rank_four_borg_holroyd_talbot_endpoint.tex)
 
 For every finite hereditary family whose smallest facet has at least eight vertices, an intersecting family of four-element faces has size at most that of the largest fourth-level star. This settles rank four of Borg's conjecture and, by taking graph independence complexes, of the Holroyd–Talbot conjecture. On seven vertices all 35 four-sets intersect and a star has size 20.

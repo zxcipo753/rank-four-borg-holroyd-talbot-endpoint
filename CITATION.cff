@@ -15,12 +15,14 @@ contact:
   - family-names: Peng
     given-names: Qian
     email: qianpeng@student.unimelb.edu.au
+doi: "10.5281/zenodo.25064788"
 repository-code: "https://github.com/zxcipo753/rank-four-borg-holroyd-talbot-endpoint"
 license:
   - CC-BY-4.0
   - MIT
 preferred-citation:
   type: unpublished
+  doi: "10.5281/zenodo.25064788"
   title: "The rank-four endpoint of the Borg and Holroyd–Talbot conjectures"
   authors: *authors
   year: 2026
